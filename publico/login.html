@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | StockWatch</title>
+
+    <link rel="stylesheet" href="cadastro.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="login.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Lado esquerdo -->
+
+        <section class="apresentacao">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+                <h2>Stock<span>Watch</span></h2>
+
+            </div>
+
+            <div class="apresentacao-conteudo">
+
+                <div class="icone-principal">
+
+                    <i class="fa-solid fa-warehouse"></i>
+
+                </div>
+
+                <h1>
+                    Seu estoque sob <span>controle.</span>
+                </h1>
+
+                <p>
+                    Gerencie seus produtos, monitore validades
+                    e reduza desperdícios de forma inteligente.
+                </p>
+
+                <div class="beneficios">
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Gerenciamento de estoque
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Controle de validade
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Alertas automáticos
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer>StockWatch — Gestão de estoque</footer>
+
+        </section>
+
+
+        <!-- Lado direito -->
+
+        <section class="cadastro">
+
+            <div class="form-container">
+
+                <div class="cabecalho">
+
+                    <h1>Bem-vindo de volta!</h1>
+
+                    <p>Acesse sua conta para continuar.</p>
+
+                </div>
+
+                <form id="formLogin">
+
+                    <!-- Usuário ou e-mail -->
+
+                    <div class="campo">
+
+                        <label for="login">
+                            Usuário ou e-mail
+                        </label>
+
+                        <div class="input-container">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input type="text"
+                                   id="login"
+                                   placeholder="Digite seu usuário ou e-mail"
+                                   autocomplete="username"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Senha -->
+
+                    <div class="campo">
+
+                        <label for="senha">Senha</label>
+
+                        <div class="input-container">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password"
+                                   id="senha"
+                                   placeholder="Digite sua senha"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="mostrar-senha"
+                                    id="btnMostrarSenha"
+                                    aria-label="Mostrar senha">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Botão entrar -->
+
+                    <button type="submit"
+                            class="btn-cadastrar"
+                            id="btnLogin">
+
+                        Entrar
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Cadastro -->
+
+                <div class="voltar">
+
+                    <p>
+                        Não possui uma conta?
+
+                        <a href="/cadastro.html"
+                           class="link-cadastro">
+
+                            Cadastre-se
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="notificacoes" aria-live="polite"></div>
+
+</body>
+
+</html>
