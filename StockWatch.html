@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockWatch</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Menu lateral -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <h2>Stock<span>Watch</span></h2>
+        </div>
+
+        <div class="menu">
+
+            <button class="menu-item active" data-page="dashboard">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </button>
+
+            <button class="menu-item" data-page="produtos">
+                <i class="fa-solid fa-box"></i>
+                Produtos
+            </button>
+
+            <button class="menu-item" data-page="prateleiras">
+                <i class="fa-solid fa-warehouse"></i>
+                Prateleiras
+            </button>
+
+            <button class="menu-item" data-page="alertas">
+                <i class="fa-solid fa-bell"></i>
+                Alertas
+                <span id="contadorAlertas" class="contador">0</span>
+            </button>
+
+            <button class="menu-item" data-page="historico">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Movimentações
+            </button>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <button id="btnTema" class="menu-item">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+                Alternar tema
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="main">
+
+        <header class="topbar">
+            <h2 id="tituloPagina">Dashboard</h2>
+
+            <div class="usuario">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>Administrador</span>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="pagina">
+
+            <div class="cabecalho">
+                <div>
+                    <h1>Visão geral do estoque</h1>
+                    <p>Acompanhe os produtos e suas validades.</p>
+                </div>
+
+                <button class="btn-primary" onclick="abrirFormulario()">
+                    <i class="fa-solid fa-plus"></i>
+                    Novo produto
+                </button>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <i class="fa-solid fa-boxes-stacked verde"></i>
+                    <p>Unidades em estoque</p>
+                    <h2 id="totalProdutos">0</h2>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-clock amarelo"></i>
+                    <p>Lotes próximos do vencimento</p>
+                    <h2 id="produtosVencendo">0</h2>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-triangle-exclamation vermelho"></i>
+                    <p>Lotes vencidos</p>
+                    <h2 id="produtosVencidos">0</h2>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-arrow-trend-down azul"></i>
+                    <p>Lotes com estoque baixo</p>
+                    <h2 id="estoqueBaixo">0</h2>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="painel">
+                    <h2>Saúde do estoque</h2>
+                    <p>Distribuição dos lotes por validade</p>
+
+                    <div class="grafico-area">
+                        <div id="grafico" class="grafico">
+                            <div class="grafico-centro">
+                                <h2 id="totalLotes">0</h2>
+                                <span>Lotes</span>
+                            </div>
+                        </div>
+
+                        <div class="legenda">
+                            <p><span class="ponto verde-bg"></span> Em dia</p>
+                            <p><span class="ponto amarelo-bg"></span> A vencer</p>
+                            <p><span class="ponto vermelho-bg"></span> Vencidos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="painel">
+                    <h2>Atenção necessária</h2>
+                    <p>Alertas recentes do estoque</p>
+
+                    <div id="alertasRecentes"></div>
+                </div>
+
+            </div>
+
+            <div class="painel">
+                <h2>Próximos vencimentos</h2>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Lote</th>
+                                <th>Quantidade</th>
+                                <th>Validade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabelaDashboard"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Produtos -->
+        <section id="produtos" class="pagina" hidden>
+
+            <div class="cabecalho">
+                <div>
+                    <h1>Gerenciar produtos</h1>
+                    <p>Cadastre e gerencie os produtos do estoque.</p>
+                </div>
+
+                <button class="btn-primary" onclick="abrirFormulario()">
+                    <i class="fa-solid fa-plus"></i> Novo produto
+                </button>
+            </div>
+
+            <div class="painel">
+
+                <div class="filtros">
+
+                    <input type="search"
+                           id="pesquisa"
+                           placeholder="Pesquisar produto...">
+
+                    <select id="filtroStatus">
+                        <option value="todos">Todos os status</option>
+                        <option value="disponivel">Em dia</option>
+                        <option value="vencendo">A vencer</option>
+                        <option value="vencido">Vencido</option>
+                        <option value="baixo">Estoque baixo</option>
+                    </select>
+
+                    <button class="btn-secondary" onclick="exportarCSV()">
+                        <i class="fa-solid fa-download"></i> Exportar CSV
+                    </button>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Lote</th>
+                                <th>Quantidade</th>
+                                <th>Validade</th>
+                                <th>Prateleira</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabelaProdutos"></tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Prateleiras -->
+        <section id="prateleiras" class="pagina" hidden>
+
+            <div class="cabecalho">
+                <div>
+                    <h1>Prateleiras</h1>
+                    <p>Visualize a organização do estoque.</p>
+                </div>
+            </div>
+
+            <div id="listaPrateleiras" class="prateleiras-grid"></div>
+
+        </section>
+
+        <!-- Alertas -->
+        <section id="alertas" class="pagina" hidden>
+
+            <div class="cabecalho">
+                <div>
+                    <h1>Central de alertas</h1>
+                    <p>Acompanhe os problemas relacionados ao estoque.</p>
+                </div>
+            </div>
+
+            <div class="painel" id="listaAlertas"></div>
+
+        </section>
+
+        <!-- Histórico -->
+        <section id="historico" class="pagina" hidden>
+
+            <div class="cabecalho">
+                <div>
+                    <h1>Movimentações</h1>
+                    <p>Histórico de alterações do estoque.</p>
+                </div>
+            </div>
+
+            <div class="painel table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Produto</th>
+                            <th>Operação</th>
+                            <th>Variação</th>
+                            <th>Saldo</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaHistorico"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Formulário de cadastro e edição -->
+    <dialog id="modalProduto" class="modal">
+
+        <form id="formProduto">
+
+            <div class="modal-header">
+                <h2 id="tituloModal">Cadastrar produto</h2>
+
+                <button type="button" class="btn-fechar"
+                        onclick="fecharFormulario()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <input type="hidden" id="produtoId">
+
+            <div class="form-grid">
+
+                <div class="campo campo-completo">
+                    <label for="nome">Nome do produto</label>
+                    <input type="text" id="nome" required>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoria</label>
+                    <input type="text" id="categoria" required>
+                </div>
+
+                <div class="campo">
+                    <label for="lote">Lote</label>
+                    <input type="text" id="lote" required>
+                </div>
+
+                <div class="campo">
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" min="0" required>
+                </div>
+
+                <div class="campo">
+                    <label for="estoqueMinimo">Estoque mínimo</label>
+                    <input type="number" id="estoqueMinimo" min="0" required>
+                </div>
+
+                <div class="campo">
+                    <label for="validade">Data de validade</label>
+                    <input type="date" id="validade" required>
+                </div>
+
+                <div class="campo">
+                    <label for="prateleira">Prateleira</label>
+                    <input type="text" id="prateleira"
+                           placeholder="Ex.: A-01" required>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn-secondary"
+                        onclick="fecharFormulario()">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-check"></i>
+                    Salvar produto
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Modal de movimentação -->
+    <dialog id="modalMovimentacao" class="modal">
+
+        <form id="formMovimentacao">
+
+            <div class="modal-header">
+                <h2>Movimentar estoque</h2>
+
+                <button type="button" class="btn-fechar"
+                        onclick="document.getElementById('modalMovimentacao').close()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p id="nomeMovimentacao"></p>
+
+            <input type="hidden" id="movimentacaoId">
+
+            <div class="form-grid">
+
+                <div class="campo">
+                    <label for="tipoMovimentacao">Operação</label>
+
+                    <select id="tipoMovimentacao">
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="quantidadeMovimentacao">Quantidade</label>
+
+                    <input type="number" id="quantidadeMovimentacao"
+                           min="1" required>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn-primary">
+                    Confirmar movimentação
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Notificações -->
+    <div id="notificacoes" aria-live="polite"></div>
+
+</body>
+</html>
