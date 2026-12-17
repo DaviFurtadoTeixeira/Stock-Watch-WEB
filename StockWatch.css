@@ -102,9 +102,9 @@ a:focus-visible {
 }
 
 .logo-stockwatch {
-    width: 180px;
+    width: 130px;
     max-width: 100%;
-    max-height: 55px;
+    max-height: 110px;
     object-fit: contain;
 }
 
