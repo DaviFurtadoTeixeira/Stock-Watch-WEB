@@ -1,297 +1,546 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StockWatch</title>
+
+    <meta name="description"
+        content="StockWatch - Sistema de gerenciamento e controle de estoque.">
+
+    <title>StockWatch | Mapa do Armazém</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Menu lateral -->
-    <aside class="sidebar">
+    <!-- CABEÇALHO -->
+<header class="cabecalho-principal">
 
-        <div class="logo">
-            <i class="fa-solid fa-boxes-stacked"></i>
-            <h2>Stock<span>Watch</span></h2>
-        </div>
+    <a href="StockWatch.html" class="marca"
+        aria-label="StockWatch - Página inicial">
 
-        <div class="menu">
+        <img src="./logo-stockwatch.png"
+        alt="Logo oficial StockWatch"
+        class="logo-stockwatch">
 
-            <button class="menu-item"
-        onclick="window.location.href='publico/cadastro.html'">
+    </a>
 
-    <i class="fa-solid fa-user-plus"></i>
-    Cadastrar usuário
+    <nav class="navegacao-principal" aria-label="Navegação principal">
 
-</button>
+        <a href="StockWatch.html" class="navegacao-link ativo"
+            aria-current="page">
+            <i class="fa-solid fa-warehouse"></i>
+            Armazém
+        </a>
 
-            <button class="menu-item active" data-page="dashboard">
-                <i class="fa-solid fa-chart-pie"></i>
-                Dashboard
-            </button>
+        <a href="produtos.html" class="navegacao-link">
+            <i class="fa-solid fa-box"></i>
+            Cadastro de produtos
+        </a>
 
-            <button class="menu-item" data-page="produtos">
-                <i class="fa-solid fa-box"></i>
-                Produtos
-            </button>
+        <a href="controle.html" class="navegacao-link">
+            <i class="fa-solid fa-table-list"></i>
+            Controle
+        </a>
 
-            <button class="menu-item" data-page="prateleiras">
-                <i class="fa-solid fa-warehouse"></i>
-                Prateleiras
-            </button>
+    </nav>
 
-            <button class="menu-item" data-page="alertas">
-                <i class="fa-solid fa-bell"></i>
-                Alertas
-                <span id="contadorAlertas" class="contador">0</span>
-            </button>
+    <div class="usuario-menu">
 
-            <button class="menu-item" data-page="historico">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-                Movimentações
-            </button>
+        <div class="usuario-identificacao">
+            <i class="fa-solid fa-circle-user"></i>
 
-        </div>
-
-        <div class="sidebar-footer">
-            <button id="btnTema" class="menu-item">
-                <i class="fa-solid fa-circle-half-stroke"></i>
-                Alternar tema
-            </button>
-        </div>
-
-    </aside>
-
-    <!-- Conteúdo principal -->
-    <main class="main">
-
-        <header class="topbar">
-            <h2 id="tituloPagina">Dashboard</h2>
-
-            <div class="usuario">
-                <i class="fa-solid fa-circle-user"></i>
-                <span>Administrador</span>
+            <div>
+                <strong id="nomeUsuario">Administrador</strong>
+                <span>Gestor do estoque</span>
             </div>
-        </header>
+        </div>
 
-        <!-- Dashboard -->
-        <section id="dashboard" class="pagina">
+        <button type="button" class="botao-sair" id="btnSair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Sair</span>
+        </button>
 
-            <div class="cabecalho">
-                <div>
-                    <h1>Visão geral do estoque</h1>
-                    <p>Acompanhe os produtos e suas validades.</p>
-                </div>
+    </div>
 
-                <button class="btn-primary" onclick="abrirFormulario()">
+</header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="apresentacao">
+
+            <div class="apresentacao-texto">
+
+                <span class="identificador-pagina">
+                    <i class="fa-solid fa-location-dot"></i>
+                    GESTÃO DE ARMAZENAMENTO
+                </span>
+
+                <h1>Mapa do armazém</h1>
+
+                <p>
+                    Acompanhe a organização do seu estoque,
+                    consulte os setores e visualize os produtos armazenados.
+                </p>
+
+            </div>
+
+            <div class="apresentacao-acoes">
+
+                <a href="produtos.html" class="botao botao-principal">
                     <i class="fa-solid fa-plus"></i>
-                    Novo produto
+                    Cadastrar produto
+                </a>
+
+                <a href="controle.html" class="botao botao-secundario">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Consultar estoque
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INDICADORES GERAIS -->
+        <section class="indicadores-gerais"
+            aria-label="Resumo geral do estoque">
+
+            <article class="indicador">
+
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Setores</span>
+                    <strong id="totalSetores">12</strong>
+                </div>
+
+            </article>
+
+
+            <article class="indicador">
+
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Produtos cadastrados</span>
+                    <strong id="totalProdutos">0</strong>
+                </div>
+
+            </article>
+
+
+            <article class="indicador">
+
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Ocupação do armazém</span>
+                    <strong id="ocupacaoArmazem">0%</strong>
+                </div>
+
+            </article>
+
+
+            <article class="indicador">
+
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Setores em atenção</span>
+                    <strong id="setoresEmAtencao">0</strong>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ÁREA DE SETORES -->
+        <section class="secao-armazem">
+
+            <div class="secao-cabecalho">
+
+                <div>
+                    <h2>Setores do armazém</h2>
+
+                    <p>
+                        Selecione um setor para consultar suas informações.
+                    </p>
+                </div>
+
+                <span class="contador-setores">
+                    <i class="fa-solid fa-warehouse"></i>
+                    12 setores
+                </span>
+
+            </div>
+
+
+            <!-- LEGENDA -->
+            <div class="legenda-status" aria-label="Legenda dos setores">
+
+                <span>
+                    <i class="fa-solid fa-circle status-normal"></i>
+                    Normal
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-circle status-atencao"></i>
+                    Atenção
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-circle status-critico"></i>
+                    Crítico
+                </span>
+
+            </div>
+
+
+            <!-- GRADE DE SETORES -->
+            <div class="grade-setores" id="gradeSetores">
+
+
+                <!-- SETOR 001 -->
+                <button type="button" class="cartao-setor selecionado"
+                    data-setor="S001" aria-pressed="true">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_feijao&farinha.png"
+                        alt="Grãos e farinhas" class="imagem-setor">
+
+                    <strong>S001</strong>
+                    <span>Grãos e farinhas</span>
+
                 </button>
+
+
+                <!-- SETOR 002 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S002" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_massas&macarrao.png"
+                        alt="Massas e macarrão" class="imagem-setor">
+
+                    <strong>S002</strong>
+                    <span>Massas e macarrão</span>
+
+                </button>
+
+
+                <!-- SETOR 003 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S003" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_vinagre&enlatados.png"
+                        alt="Óleos e enlatados" class="imagem-setor">
+
+                    <strong>S003</strong>
+                    <span>Óleos e enlatados</span>
+
+                </button>
+
+
+                <!-- SETOR 004 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S004" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_tempero&especiaria.png"
+                        alt="Temperos e especiarias" class="imagem-setor">
+
+                    <strong>S004</strong>
+                    <span>Temperos e especiarias</span>
+
+                </button>
+
+
+                <!-- SETOR 005 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S005" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_gulouseimas&doces.png"
+                        alt="Doces e guloseimas" class="imagem-setor">
+
+                    <strong>S005</strong>
+                    <span>Doces e guloseimas</span>
+
+                </button>
+
+
+                <!-- SETOR 006 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S006" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_chocolate&cereal.png"
+                        alt="Chocolates e cereais" class="imagem-setor">
+
+                    <strong>S006</strong>
+                    <span>Chocolates e cereais</span>
+
+                </button>
+
+
+                <!-- SETOR 007 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S007" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_bebidas.png"
+                        alt="Bebidas" class="imagem-setor">
+
+                    <strong>S007</strong>
+                    <span>Bebidas</span>
+
+                </button>
+
+
+                <!-- SETOR 008 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S008" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_biscoito&bolacha.png"
+                        alt="Biscoitos e bolachas" class="imagem-setor">
+
+                    <strong>S008</strong>
+                    <span>Biscoitos e bolachas</span>
+
+                </button>
+
+
+                <!-- SETOR 009 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S009" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_cafe&açucar.png"
+                        alt="Café e açúcar" class="imagem-setor">
+
+                    <strong>S009</strong>
+                    <span>Café e açúcar</span>
+
+                </button>
+
+
+                <!-- SETOR 010 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S010" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_utencilios.png"
+                        alt="Utensílios" class="imagem-setor">
+
+                    <strong>S010</strong>
+                    <span>Utensílios</span>
+
+                </button>
+
+
+                <!-- SETOR 011 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S011" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_higiene.png"
+                        alt="Produtos de higiene e limpeza" class="imagem-setor">
+
+                    <strong>S011</strong>
+                    <span>Higiene e limpeza</span>
+
+                </button>
+
+
+                <!-- SETOR 012 -->
+                <button type="button" class="cartao-setor"
+                    data-setor="S012" aria-pressed="false">
+
+                    <span class="indicador-status status-normal"></span>
+
+                    <img src="imagens/icon_diversos.png"
+                        alt="Produtos diversos" class="imagem-setor">
+
+                    <strong>S012</strong>
+                    <span>Produtos diversos</span>
+
+                </button>
+
             </div>
 
-            <div class="cards">
+        </section>
 
-                <div class="card">
-                    <i class="fa-solid fa-boxes-stacked verde"></i>
-                    <p>Unidades em estoque</p>
-                    <h2 id="totalProdutos">0</h2>
-                </div>
 
-                <div class="card">
-                    <i class="fa-solid fa-clock amarelo"></i>
-                    <p>Lotes próximos do vencimento</p>
-                    <h2 id="produtosVencendo">0</h2>
-                </div>
+        <!-- DETALHES DO SETOR -->
+        <section class="secao-detalhes" id="detalhesSetor">
 
-                <div class="card">
-                    <i class="fa-solid fa-triangle-exclamation vermelho"></i>
-                    <p>Lotes vencidos</p>
-                    <h2 id="produtosVencidos">0</h2>
-                </div>
+            <div class="secao-cabecalho">
 
-                <div class="card">
-                    <i class="fa-solid fa-arrow-trend-down azul"></i>
-                    <p>Lotes com estoque baixo</p>
-                    <h2 id="estoqueBaixo">0</h2>
+                <div>
+                    <h2>Detalhes do setor</h2>
+                    <p>Informações do setor selecionado no mapa.</p>
                 </div>
 
             </div>
 
-            <div class="dashboard-grid">
 
-                <div class="painel">
-                    <h2>Saúde do estoque</h2>
-                    <p>Distribuição dos lotes por validade</p>
+            <div class="conteudo-detalhes">
 
-                    <div class="grafico-area">
-                        <div id="grafico" class="grafico">
-                            <div class="grafico-centro">
-                                <h2 id="totalLotes">0</h2>
-                                <span>Lotes</span>
-                            </div>
-                        </div>
+                <!-- IDENTIFICAÇÃO -->
+                <div class="identificacao-setor">
 
-                        <div class="legenda">
-                            <p><span class="ponto verde-bg"></span> Em dia</p>
-                            <p><span class="ponto amarelo-bg"></span> A vencer</p>
-                            <p><span class="ponto vermelho-bg"></span> Vencidos</p>
-                        </div>
+                    <div class="detalhe-imagem">
+                        <img id="imagemSetor"
+                            src="imagens/icon_feijao&farinha.png"
+                            alt="Imagem do setor selecionado">
                     </div>
-                </div>
 
-                <div class="painel">
-                    <h2>Atenção necessária</h2>
-                    <p>Alertas recentes do estoque</p>
+                    <div class="detalhe-identificacao">
 
-                    <div id="alertasRecentes"></div>
-                </div>
+                        <span id="codigoSetor">S001</span>
 
-            </div>
+                        <h3 id="nomeSetor">Grãos e farinhas</h3>
 
-            <div class="painel">
-                <h2>Próximos vencimentos</h2>
+                        <span class="status-badge normal" id="statusSetor">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Normal
+                        </span>
 
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Produto</th>
-                                <th>Lote</th>
-                                <th>Quantidade</th>
-                                <th>Validade</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="tabelaDashboard"></tbody>
-                    </table>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Produtos -->
-        <section id="produtos" class="pagina" hidden>
-
-            <div class="cabecalho">
-                <div>
-                    <h1>Gerenciar produtos</h1>
-                    <p>Cadastre e gerencie os produtos do estoque.</p>
-                </div>
-
-                <button class="btn-primary" onclick="abrirFormulario()">
-                    <i class="fa-solid fa-plus"></i> Novo produto
-                </button>
-            </div>
-
-            <div class="painel">
-
-                <div class="filtros">
-
-                    <input type="search"
-                           id="pesquisa"
-                           placeholder="Pesquisar produto...">
-
-                    <select id="filtroStatus">
-                        <option value="todos">Todos os status</option>
-                        <option value="disponivel">Em dia</option>
-                        <option value="vencendo">A vencer</option>
-                        <option value="vencido">Vencido</option>
-                        <option value="baixo">Estoque baixo</option>
-                    </select>
-
-                    <button class="btn-secondary" onclick="exportarCSV()">
-                        <i class="fa-solid fa-download"></i> Exportar CSV
-                    </button>
+                    </div>
 
                 </div>
 
-                <div class="table-responsive">
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Produto</th>
-                                <th>Categoria</th>
-                                <th>Lote</th>
-                                <th>Quantidade</th>
-                                <th>Validade</th>
-                                <th>Prateleira</th>
-                                <th>Status</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
+                <!-- INFORMAÇÕES -->
+                <div class="estatisticas-setor">
 
-                        <tbody id="tabelaProdutos"></tbody>
-                    </table>
+                    <article class="estatistica">
+                        <span>Produtos cadastrados</span>
+                        <strong id="quantidadeProdutosSetor">0</strong>
+                    </article>
+
+                    <article class="estatistica">
+                        <span>Unidades armazenadas</span>
+                        <strong id="unidadesSetor">0</strong>
+                    </article>
+
+                    <article class="estatistica">
+                        <span>Ocupação do setor</span>
+                        <strong id="ocupacaoSetor">0%</strong>
+                    </article>
 
                 </div>
+
+
+                <!-- CAPACIDADE -->
+                <div class="capacidade-setor">
+
+                    <div class="capacidade-cabecalho">
+                        <span>Capacidade utilizada</span>
+                        <strong id="textoOcupacao">0%</strong>
+                    </div>
+
+                    <div class="barra-progresso">
+                        <div class="barra-progresso-valor"
+                            id="barraOcupacao"></div>
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
 
-        <!-- Prateleiras -->
-        <section id="prateleiras" class="pagina" hidden>
 
-            <div class="cabecalho">
+        <!-- PRODUTOS DO SETOR -->
+        <section class="secao-produtos">
+
+            <div class="secao-cabecalho">
+
                 <div>
-                    <h1>Prateleiras</h1>
-                    <p>Visualize a organização do estoque.</p>
+                    <h2>Produtos armazenados</h2>
+
+                    <p>
+                        Produtos pertencentes ao setor
+                        <strong id="tituloSetorProdutos">S001</strong>.
+                    </p>
                 </div>
+
+                <a href="controle.html" class="link-secundario">
+                    Ver estoque completo
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
             </div>
 
-            <div id="listaPrateleiras" class="prateleiras-grid"></div>
 
-        </section>
+            <div class="tabela-container">
 
-        <!-- Alertas -->
-        <section id="alertas" class="pagina" hidden>
+                <table class="tabela-produtos">
 
-            <div class="cabecalho">
-                <div>
-                    <h1>Central de alertas</h1>
-                    <p>Acompanhe os problemas relacionados ao estoque.</p>
-                </div>
-            </div>
-
-            <div class="painel" id="listaAlertas"></div>
-
-        </section>
-
-        <!-- Histórico -->
-        <section id="historico" class="pagina" hidden>
-
-            <div class="cabecalho">
-                <div>
-                    <h1>Movimentações</h1>
-                    <p>Histórico de alterações do estoque.</p>
-                </div>
-            </div>
-
-            <div class="painel table-responsive">
-
-                <table>
                     <thead>
                         <tr>
-                            <th>Data</th>
+                            <th>Identificação</th>
                             <th>Produto</th>
-                            <th>Operação</th>
-                            <th>Variação</th>
-                            <th>Saldo</th>
+                            <th>Fornecedor</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Validade</th>
                         </tr>
                     </thead>
 
-                    <tbody id="tabelaHistorico"></tbody>
+                    <tbody id="tabelaProdutosSetor">
+
+                        <tr>
+                            <td colspan="6" class="estado-vazio">
+
+                                <i class="fa-solid fa-box-open"></i>
+
+                                <strong>Nenhum produto cadastrado</strong>
+
+                                <span>
+                                    Os produtos deste setor serão exibidos aqui.
+                                </span>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
                 </table>
 
             </div>
@@ -300,130 +549,30 @@
 
     </main>
 
-    <!-- Formulário de cadastro e edição -->
-    <dialog id="modalProduto" class="modal">
 
-        <form id="formProduto">
+    <!-- RODAPÉ -->
+    <footer class="rodape">
 
-            <div class="modal-header">
-                <h2 id="tituloModal">Cadastrar produto</h2>
+        <div class="rodape-marca">
 
-                <button type="button" class="btn-fechar"
-                        onclick="fecharFormulario()">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+            <img src="./logo-stockwatch.png"
+            alt="Logo oficial StockWatch"
+            class="logo-stockwatch">
 
-            <input type="hidden" id="produtoId">
+        </div>
 
-            <div class="form-grid">
+        <p>
+            Sistema de gerenciamento e controle de estoque.
+        </p>
 
-                <div class="campo campo-completo">
-                    <label for="nome">Nome do produto</label>
-                    <input type="text" id="nome" required>
-                </div>
+        <span>Todos os direitos reservados.</span>
 
-                <div class="campo">
-                    <label for="categoria">Categoria</label>
-                    <input type="text" id="categoria" required>
-                </div>
+    </footer>
 
-                <div class="campo">
-                    <label for="lote">Lote</label>
-                    <input type="text" id="lote" required>
-                </div>
 
-                <div class="campo">
-                    <label for="quantidade">Quantidade</label>
-                    <input type="number" id="quantidade" min="0" required>
-                </div>
-
-                <div class="campo">
-                    <label for="estoqueMinimo">Estoque mínimo</label>
-                    <input type="number" id="estoqueMinimo" min="0" required>
-                </div>
-
-                <div class="campo">
-                    <label for="validade">Data de validade</label>
-                    <input type="date" id="validade" required>
-                </div>
-
-                <div class="campo">
-                    <label for="prateleira">Prateleira</label>
-                    <input type="text" id="prateleira"
-                           placeholder="Ex.: A-01" required>
-                </div>
-
-            </div>
-
-            <div class="modal-footer">
-
-                <button type="button" class="btn-secondary"
-                        onclick="fecharFormulario()">
-                    Cancelar
-                </button>
-
-                <button type="submit" class="btn-primary">
-                    <i class="fa-solid fa-check"></i>
-                    Salvar produto
-                </button>
-
-            </div>
-
-        </form>
-
-    </dialog>
-
-    <!-- Modal de movimentação -->
-    <dialog id="modalMovimentacao" class="modal">
-
-        <form id="formMovimentacao">
-
-            <div class="modal-header">
-                <h2>Movimentar estoque</h2>
-
-                <button type="button" class="btn-fechar"
-                        onclick="document.getElementById('modalMovimentacao').close()">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <p id="nomeMovimentacao"></p>
-
-            <input type="hidden" id="movimentacaoId">
-
-            <div class="form-grid">
-
-                <div class="campo">
-                    <label for="tipoMovimentacao">Operação</label>
-
-                    <select id="tipoMovimentacao">
-                        <option value="entrada">Entrada</option>
-                        <option value="saida">Saída</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="quantidadeMovimentacao">Quantidade</label>
-
-                    <input type="number" id="quantidadeMovimentacao"
-                           min="1" required>
-                </div>
-
-            </div>
-
-            <div class="modal-footer">
-                <button type="submit" class="btn-primary">
-                    Confirmar movimentação
-                </button>
-            </div>
-
-        </form>
-
-    </dialog>
-
-    <!-- Notificações -->
-    <div id="notificacoes" aria-live="polite"></div>
+    <!-- NOTIFICAÇÕES -->
+    <div id="notificacoes" aria-live="polite" aria-atomic="true"></div>
 
 </body>
+
 </html>
