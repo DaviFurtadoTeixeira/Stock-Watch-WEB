@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="StockWatch - Cadastro de produtos no estoque.">
+
+    <title>StockWatch | Cadastro de Produtos</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-principal">
+
+        <a href="StockWatch.html" class="marca"
+            aria-label="StockWatch - Página inicial">
+
+            <img src="./Imagens_projeto/logo-stockwatch.png"
+                alt="Logo oficial StockWatch"
+                class="logo-stockwatch">
+
+        </a>
+
+        <nav class="navegacao-principal" aria-label="Navegação principal">
+
+            <a href="StockWatch.html" class="navegacao-link">
+                <i class="fa-solid fa-warehouse"></i>
+                Armazém
+            </a>
+
+            <a href="Cadastro_produto.html"
+                class="navegacao-link ativo"
+                aria-current="page">
+
+                <i class="fa-solid fa-box"></i>
+                Cadastro de produtos
+
+            </a>
+
+        </nav>
+
+        <div class="usuario-menu">
+
+            <div class="usuario-identificacao">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                <div>
+                    <strong id="nomeUsuario">Administrador</strong>
+                    <span>Gestor do estoque</span>
+                </div>
+
+            </div>
+
+            <button type="button" class="botao-sair" id="btnSair">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="apresentacao">
+
+            <div class="apresentacao-texto">
+
+                <span class="identificador-pagina">
+                    <i class="fa-solid fa-box-open"></i>
+                    GERENCIAMENTO DE ESTOQUE
+                </span>
+
+                <h1>Cadastro de produtos</h1>
+
+                <p>
+                    Registre novos produtos, informe suas características
+                    e defina o setor onde serão armazenados.
+                </p>
+
+            </div>
+
+            <div class="apresentacao-acoes">
+
+                <a href="StockWatch.html" class="botao botao-secundario">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar ao armazém
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <section class="secao-cadastro">
+
+            <div class="secao-cabecalho">
+
+                <div>
+
+                    <h2>Informações do produto</h2>
+
+                    <p>
+                        Preencha os campos abaixo para cadastrar um produto.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="formCadastroProduto" class="formulario-produto">
+
+                <!-- IDENTIFICAÇÃO -->
+                <div class="grupo-formulario">
+
+                    <label for="nomeProduto">
+                        Nome do produto
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nomeProduto"
+                        name="nomeProduto"
+                        placeholder="Ex.: Arroz branco 5kg"
+                        required>
+
+                </div>
+
+
+                <!-- FORNECEDOR -->
+                <div class="grupo-formulario">
+
+                    <label for="fornecedorProduto">
+                        Fornecedor
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fornecedorProduto"
+                        name="fornecedorProduto"
+                        placeholder="Nome do fornecedor"
+                        required>
+
+                </div>
+
+
+                <!-- TIPO -->
+                <div class="grupo-formulario">
+
+                    <label for="tipoProduto">
+                        Tipo de produto
+                    </label>
+
+                    <select
+                        id="tipoProduto"
+                        name="tipoProduto"
+                        required>
+
+                        <option value="" selected disabled>
+                            Selecione o tipo
+                        </option>
+
+                        <option value="Alimento">Alimento</option>
+                        <option value="Bebida">Bebida</option>
+                        <option value="Higiene">Higiene</option>
+                        <option value="Limpeza">Limpeza</option>
+                        <option value="Utensilio">Utensílio</option>
+                        <option value="Outro">Outro</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUANTIDADE -->
+                <div class="grupo-formulario">
+
+                    <label for="quantidadeProduto">
+                        Quantidade
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantidadeProduto"
+                        name="quantidadeProduto"
+                        min="1"
+                        step="1"
+                        placeholder="Informe a quantidade"
+                        required>
+
+                </div>
+
+
+                <!-- VALIDADE -->
+                <div class="grupo-formulario">
+
+                    <label for="validadeProduto">
+                        Data de validade
+                    </label>
+
+                    <input
+                        type="date"
+                        id="validadeProduto"
+                        name="validadeProduto"
+                        required>
+
+                </div>
+
+
+                <!-- SETOR -->
+                <div class="grupo-formulario">
+
+                    <label for="setorProduto">
+                        Setor de armazenamento
+                    </label>
+
+                    <select
+                        id="setorProduto"
+                        name="setorProduto"
+                        required>
+
+                        <option value="" selected disabled>
+                            Selecione o setor
+                        </option>
+
+                        <option value="S001">
+                            S001 - Grãos e farinhas
+                        </option>
+
+                        <option value="S002">
+                            S002 - Massas e macarrão
+                        </option>
+
+                        <option value="S003">
+                            S003 - Óleos e enlatados
+                        </option>
+
+                        <option value="S004">
+                            S004 - Temperos e especiarias
+                        </option>
+
+                        <option value="S005">
+                            S005 - Doces e guloseimas
+                        </option>
+
+                        <option value="S006">
+                            S006 - Chocolates e cereais
+                        </option>
+
+                        <option value="S007">
+                            S007 - Bebidas
+                        </option>
+
+                        <option value="S008">
+                            S008 - Biscoitos e bolachas
+                        </option>
+
+                        <option value="S009">
+                            S009 - Café e açúcar
+                        </option>
+
+                        <option value="S010">
+                            S010 - Utensílios
+                        </option>
+
+                        <option value="S011">
+                            S011 - Higiene
+                        </option>
+
+                        <option value="S012">
+                            S012 - Limpeza
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- AÇÕES DO FORMULÁRIO -->
+                <div class="acoes-formulario">
+
+                    <button
+                        type="reset"
+                        class="botao botao-secundario"
+                        id="btnLimparFormulario">
+
+                        <i class="fa-solid fa-eraser"></i>
+                        Limpar campos
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="botao botao-principal"
+                        id="btnCadastrarProduto">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Cadastrar produto
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ORIENTAÇÃO -->
+        <section class="secao-orientacao">
+
+            <div class="orientacao-icone">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+            <div class="orientacao-conteudo">
+
+                <h3>Orientações para o cadastro</h3>
+
+                <p>
+                    Confira as informações antes de cadastrar o produto.
+                    Certifique-se de selecionar o setor correto para manter
+                    a organização do armazém.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="rodape-marca">
+
+            <img src="./Imagens_projeto/logo-stockwatch.png"
+                alt="Logo oficial StockWatch"
+                class="logo-stockwatch">
+
+        </div>
+
+        <p>
+            Sistema de gerenciamento e controle de estoque.
+        </p>
+
+        <span>Todos os direitos reservados.</span>
+
+    </footer>
+
+
+    <!-- NOTIFICAÇÕES -->
+    <div id="notificacoes"
+        aria-live="polite"
+        aria-atomic="true">
+    </div>
+
+</body>
+
+</html>
