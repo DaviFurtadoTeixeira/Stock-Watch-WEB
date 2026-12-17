@@ -316,7 +316,6 @@ form {
 /* Botão cadastrar */
 
 .btn-cadastrar {
-    display: flex;
     align-items: center;
     justify-content: center;
     gap: 15px;
