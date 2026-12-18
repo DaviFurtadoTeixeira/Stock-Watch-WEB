@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="StockWatch - Controle e consulta dos produtos armazenados.">
+
+    <title>StockWatch | Controle de Estoque</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-principal">
+
+        <a href="StockWatch.html" class="marca"
+            aria-label="StockWatch - Página inicial">
+
+            <img src="./Imagens_projeto/logo-stockwatch.png"
+                alt="Logo oficial StockWatch"
+                class="logo-stockwatch">
+
+        </a>
+
+        <nav class="navegacao-principal" aria-label="Navegação principal">
+
+            <a href="StockWatch.html" class="navegacao-link">
+                <i class="fa-solid fa-warehouse"></i>
+                Armazém
+            </a>
+
+            <a href="Cadastro_produto.html" class="navegacao-link">
+                <i class="fa-solid fa-box"></i>
+                Cadastro de produtos
+            </a>
+
+            <a href="Controle_estoque.html"
+                class="navegacao-link ativo"
+                aria-current="page">
+                <i class="fa-solid fa-table-list"></i>
+                Controle
+            </a>
+
+        </nav>
+
+        <div class="usuario-menu">
+
+            <div class="usuario-identificacao">
+                <i class="fa-solid fa-circle-user"></i>
+
+                <div>
+                    <strong id="nomeUsuario">Administrador</strong>
+                    <span>Gestor do estoque</span>
+                </div>
+            </div>
+
+            <button type="button" class="botao-sair" id="btnSair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="apresentacao">
+
+            <div class="apresentacao-texto">
+
+                <span class="identificador-pagina">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    CONSULTA E GERENCIAMENTO
+                </span>
+
+                <h1>Controle de estoque</h1>
+
+                <p>
+                    Consulte os produtos cadastrados, acompanhe as quantidades
+                    armazenadas e verifique as informações do seu estoque.
+                </p>
+
+            </div>
+
+            <div class="apresentacao-acoes">
+
+                <a href="Cadastro_produto.html" class="botao botao-principal">
+                    <i class="fa-solid fa-plus"></i>
+                    Cadastrar produto
+                </a>
+
+                <a href="StockWatch.html" class="botao botao-secundario">
+                    <i class="fa-solid fa-warehouse"></i>
+                    Ver armazém
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INDICADORES GERAIS -->
+        <section class="indicadores-gerais"
+            aria-label="Resumo do estoque">
+
+            <article class="indicador">
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Produtos cadastrados</span>
+                    <strong id="totalProdutos">0</strong>
+                </div>
+            </article>
+
+            <article class="indicador">
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Unidades armazenadas</span>
+                    <strong id="totalUnidades">0</strong>
+                </div>
+            </article>
+
+            <article class="indicador">
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Próximos do vencimento</span>
+                    <strong id="produtosProximosVencimento">0</strong>
+                </div>
+            </article>
+
+            <article class="indicador">
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Estoque baixo</span>
+                    <strong id="produtosEstoqueBaixo">0</strong>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- CONSULTA E FILTROS -->
+        <section class="secao-produtos">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <h2>Produtos em estoque</h2>
+                    <p>
+                        Pesquise e filtre os produtos cadastrados no sistema.
+                    </p>
+                </div>
+
+                <span class="contador-setores" id="contadorProdutos">
+                    <i class="fa-solid fa-box"></i>
+                    0 produtos
+                </span>
+            </div>
+
+
+            <form class="filtros-estoque" id="formFiltrosEstoque">
+
+                <div class="grupo-formulario">
+                    <label for="pesquisaProduto">Pesquisar produto</label>
+
+                    <input
+                        type="search"
+                        id="pesquisaProduto"
+                        name="pesquisaProduto"
+                        placeholder="Digite o nome ou identificação do produto">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="filtroSetor">Setor</label>
+
+                    <select id="filtroSetor" name="filtroSetor">
+                        <option value="">Todos os setores</option>
+                        <option value="S001">S001 - Grãos e farinhas</option>
+                        <option value="S002">S002 - Massas e macarrão</option>
+                        <option value="S003">S003 - Óleos e enlatados</option>
+                        <option value="S004">S004 - Temperos e especiarias</option>
+                        <option value="S005">S005 - Doces e guloseimas</option>
+                        <option value="S006">S006 - Chocolates e cereais</option>
+                        <option value="S007">S007 - Bebidas</option>
+                        <option value="S008">S008 - Biscoitos e bolachas</option>
+                        <option value="S009">S009 - Café e açúcar</option>
+                        <option value="S010">S010 - Utensílios</option>
+                        <option value="S011">S011 - Higiene</option>
+                        <option value="S012">S012 - Limpeza</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="filtroTipo">Tipo de produto</label>
+
+                    <select id="filtroTipo" name="filtroTipo">
+                        <option value="">Todos os tipos</option>
+                        <option value="Alimento">Alimento</option>
+                        <option value="Bebida">Bebida</option>
+                        <option value="Higiene">Higiene</option>
+                        <option value="Limpeza">Limpeza</option>
+                        <option value="Utensilio">Utensílio</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="acoes-formulario">
+                    <button type="reset"
+                        class="botao botao-secundario"
+                        id="btnLimparFiltros">
+                        <i class="fa-solid fa-eraser"></i>
+                        Limpar filtros
+                    </button>
+                </div>
+
+            </form>
+
+
+            <!-- TABELA DE PRODUTOS -->
+            <div class="tabela-container">
+
+                <table class="tabela-produtos">
+
+                    <thead>
+                        <tr>
+                            <th>Identificação</th>
+                            <th>Produto</th>
+                            <th>Fornecedor</th>
+                            <th>Tipo</th>
+                            <th>Setor</th>
+                            <th>Quantidade</th>
+                            <th>Validade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaControleEstoque">
+
+                        <tr>
+                            <td colspan="8" class="estado-vazio">
+
+                                <i class="fa-solid fa-box-open"></i>
+
+                                <strong>Nenhum produto cadastrado</strong>
+
+                                <span>
+                                    Os produtos cadastrados serão exibidos aqui.
+                                </span>
+
+                                <a href="Cadastro_produto.html"
+                                    class="botao botao-principal">
+                                    <i class="fa-solid fa-plus"></i>
+                                    Cadastrar primeiro produto
+                                </a>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEGENDA DE STATUS -->
+        <section class="secao-orientacao">
+
+            <div class="orientacao-icone">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <div class="orientacao-conteudo">
+                <h3>Sobre os status do estoque</h3>
+
+                <p>
+                    Os indicadores de status ajudam a identificar produtos
+                    que precisam de acompanhamento. Os critérios e a atualização
+                    dessas informações serão implementados na lógica do sistema.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="rodape-marca">
+            <img src="./Imagens_projeto/logo-stockwatch.png"
+                alt="Logo oficial StockWatch"
+                class="logo-stockwatch">
+        </div>
+
+        <p>
+            Sistema de gerenciamento e controle de estoque.
+        </p>
+
+        <span>Todos os direitos reservados.</span>
+
+    </footer>
+
+
+    <!-- NOTIFICAÇÕES -->
+    <div id="notificacoes"
+        aria-live="polite"
+        aria-atomic="true">
+    </div>
+
+</body>
+
+</html>

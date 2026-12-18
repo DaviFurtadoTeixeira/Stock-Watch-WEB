@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StockWatch - Criação de conta para acesso ao sistema de controle de estoque.">
+    <title>StockWatch | Criar conta</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="pagina-autenticacao">
+
+        <!-- APRESENTAÇÃO DA MARCA -->
+        <section class="painel-apresentacao">
+
+            <a href="login.html" class="marca" aria-label="StockWatch - Ir para o login">
+                <img src="./Imagens_projeto/logo-stockwatch.png"
+                    alt="Logo oficial StockWatch"
+                    class="logo-stockwatch">
+            </a>
+
+            <div class="apresentacao-conteudo">
+                <span class="identificador-pagina">
+                    <i class="fa-solid fa-warehouse"></i>
+                    GESTÃO INTELIGENTE DE ESTOQUE
+                </span>
+
+                <h1>Organize seu estoque com o StockWatch.</h1>
+
+                <p>
+                    Tenha mais controle sobre seus produtos, acompanhe os setores
+                    do armazém e mantenha as informações do seu estoque organizadas
+                    em um só lugar.
+                </p>
+            </div>
+
+            <span class="texto-institucional">
+                Sistema de gerenciamento e controle de estoque.
+            </span>
+
+        </section>
+
+
+        <!-- FORMULÁRIO DE CRIAÇÃO DE CONTA -->
+        <section class="painel-formulario">
+
+            <div class="cabecalho-formulario">
+                <span class="identificador-pagina">
+                    <i class="fa-solid fa-user-plus"></i>
+                    PRIMEIRO ACESSO
+                </span>
+
+                <h2>Criar sua conta</h2>
+
+                <p>
+                    Preencha os campos abaixo para criar seu acesso ao StockWatch.
+                </p>
+            </div>
+
+
+            <form id="formCadastroUsuario" class="formulario-autenticacao">
+
+                <div class="grupo-formulario">
+                    <label for="nomeUsuario">Nome de usuário</label>
+                    <input
+                        type="text"
+                        id="nomeUsuario"
+                        name="nomeUsuario"
+                        placeholder="Digite seu nome"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="emailUsuario">E-mail</label>
+                    <input
+                        type="email"
+                        id="emailUsuario"
+                        name="emailUsuario"
+                        placeholder="exemplo@email.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="senhaUsuario">Senha</label>
+                    <input
+                        type="password"
+                        id="senhaUsuario"
+                        name="senhaUsuario"
+                        placeholder="Crie uma senha"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="confirmarSenha">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmarSenha"
+                        name="confirmarSenha"
+                        placeholder="Digite a senha novamente"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <button
+                    type="submit"
+                    class="botao botao-principal"
+                    id="btnCriarConta">
+                    <i class="fa-solid fa-user-check"></i>
+                    Criar conta
+                </button>
+
+            </form>
+
+
+            <div class="alternativa-autenticacao">
+                <p>
+                    Já possui uma conta?
+                    <a href="login.html">Entrar</a>
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- NOTIFICAÇÕES -->
+    <div id="notificacoes" aria-live="polite" aria-atomic="true"></div>
+
+</body>
+</html>

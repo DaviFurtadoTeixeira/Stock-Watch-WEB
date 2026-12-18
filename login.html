@@ -1,186 +1,127 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StockWatch - Acesso ao sistema de gerenciamento e controle de estoque.">
+    <title>StockWatch | Entrar</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Login | StockWatch</title>
-
-    <link rel="stylesheet" href="cadastro.css">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <script src="login.js" defer></script>
-
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <main class="container">
+    <main class="pagina-autenticacao">
 
-        <!-- Lado esquerdo -->
+        <!-- APRESENTAÇÃO DA MARCA -->
+        <section class="painel-apresentacao">
 
-        <section class="apresentacao">
-
-            <div class="logo">
-
-                <i class="fa-solid fa-boxes-stacked"></i>
-
-                <h2>Stock<span>Watch</span></h2>
-
-            </div>
+            <a href="login.html" class="marca" aria-label="StockWatch - Página de login">
+                <img src="./Imagens_projeto/logo-stockwatch.png"
+                    alt="Logo oficial StockWatch"
+                    class="logo-stockwatch">
+            </a>
 
             <div class="apresentacao-conteudo">
 
-                <div class="icone-principal">
-
+                <span class="identificador-pagina">
                     <i class="fa-solid fa-warehouse"></i>
+                    GESTÃO INTELIGENTE DE ESTOQUE
+                </span>
 
-                </div>
-
-                <h1>
-                    Seu estoque sob <span>controle.</span>
-                </h1>
+                <h1>Bem-vindo de volta ao StockWatch.</h1>
 
                 <p>
-                    Gerencie seus produtos, monitore validades
-                    e reduza desperdícios de forma inteligente.
+                    Acesse sua conta para acompanhar os produtos,
+                    consultar os setores e gerenciar as informações
+                    do seu armazém.
                 </p>
-
-                <div class="beneficios">
-
-                    <div>
-                        <i class="fa-solid fa-circle-check"></i>
-                        Gerenciamento de estoque
-                    </div>
-
-                    <div>
-                        <i class="fa-solid fa-circle-check"></i>
-                        Controle de validade
-                    </div>
-
-                    <div>
-                        <i class="fa-solid fa-circle-check"></i>
-                        Alertas automáticos
-                    </div>
-
-                </div>
 
             </div>
 
-            <footer>StockWatch — Gestão de estoque</footer>
+            <span class="texto-institucional">
+                Sistema de gerenciamento e controle de estoque.
+            </span>
 
         </section>
 
 
-        <!-- Lado direito -->
+        <!-- FORMULÁRIO DE LOGIN -->
+        <section class="painel-formulario">
 
-        <section class="cadastro">
+            <div class="cabecalho-formulario">
 
-            <div class="form-container">
+                <span class="identificador-pagina">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    ACESSO AO SISTEMA
+                </span>
 
-                <div class="cabecalho">
+                <h2>Entrar na sua conta</h2>
 
-                    <h1>Bem-vindo de volta!</h1>
+                <p>
+                    Informe seus dados para acessar o StockWatch.
+                </p>
 
-                    <p>Acesse sua conta para continuar.</p>
+            </div>
+
+
+            <form id="formLogin" class="formulario-autenticacao">
+
+                <div class="grupo-formulario">
+
+                    <label for="emailLogin">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="emailLogin"
+                        name="emailLogin"
+                        placeholder="exemplo@email.com"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <div class="grupo-formulario">
+
+                    <label for="senhaLogin">
+                        Senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="senhaLogin"
+                        name="senhaLogin"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required>
 
                 </div>
 
-                <form id="formLogin">
 
-                    <!-- Usuário ou e-mail -->
+                <button
+                    type="submit"
+                    class="botao botao-principal"
+                    id="btnEntrar">
 
-                    <div class="campo">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Entrar
 
-                        <label for="login">
-                            Usuário ou e-mail
-                        </label>
+                </button>
 
-                        <div class="input-container">
-
-                            <i class="fa-solid fa-user"></i>
-
-                            <input type="text"
-                                   id="login"
-                                   placeholder="Digite seu usuário ou e-mail"
-                                   autocomplete="username"
-                                   maxlength="254"
-                                   required>
-
-                        </div>
-
-                    </div>
+            </form>
 
 
-                    <!-- Senha -->
+            <div class="alternativa-autenticacao">
 
-                    <div class="campo">
-
-                        <label for="senha">Senha</label>
-
-                        <div class="input-container">
-
-                            <i class="fa-solid fa-lock"></i>
-
-                            <input type="password"
-                                   id="senha"
-                                   placeholder="Digite sua senha"
-                                   autocomplete="current-password"
-                                   required>
-
-                            <button type="button"
-                                    class="mostrar-senha"
-                                    id="btnMostrarSenha"
-                                    aria-label="Mostrar senha">
-
-                                <i class="fa-solid fa-eye"></i>
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Botão entrar -->
-
-                    <button type="submit"
-                            class="btn-cadastrar"
-                            id="btnLogin">
-
-                        Entrar
-
-                        <i class="fa-solid fa-arrow-right"></i>
-
-                    </button>
-
-                </form>
-
-
-                <!-- Cadastro -->
-
-                <div class="voltar">
-
-                    <p>
-                        Não possui uma conta?
-
-                        <a href="/cadastro.html"
-                           class="link-cadastro">
-
-                            Cadastre-se
-
-                        </a>
-
-                    </p>
-
-                </div>
+                <p>
+                    Ainda não possui uma conta?
+                    <a href="cadastro_usuario.html">Criar conta</a>
+                </p>
 
             </div>
 
@@ -188,8 +129,12 @@
 
     </main>
 
-    <div id="notificacoes" aria-live="polite"></div>
+
+    <!-- NOTIFICAÇÕES -->
+    <div id="notificacoes"
+        aria-live="polite"
+        aria-atomic="true">
+    </div>
 
 </body>
-
 </html>
