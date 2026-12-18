@@ -3464,8 +3464,8 @@ body:has(.grade-setores) {
     --premium-superficie: #19231c;
     --premium-verde: #4ade80;
     --premium-brilho: rgba(34,197,94,.15);
-    --largura-logo: 190px;
-    --altura-logo: 70px;
+    --largura-logo: 280px;
+    --altura-logo: 100px;
 }
 body, body:has(.grade-setores) {
     display: flex;
