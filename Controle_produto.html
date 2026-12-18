@@ -55,6 +55,78 @@
 
         <div class="usuario-menu">
 
+            <!-- CENTRAL DE NOTIFICAÇÕES -->
+            <div class="menu-notificacoes">
+
+                <button type="button"
+                    class="botao-notificacoes"
+                    id="btnAbrirNotificacoes"
+                    aria-label="Abrir central de notificações"
+                    aria-expanded="false"
+                    aria-controls="painelNotificacoes">
+
+                    <i class="fa-solid fa-bell" aria-hidden="true"></i>
+
+                    <span class="contador-notificacoes"
+                        id="contadorNotificacoes"
+                        aria-label="0 notificações não lidas">0</span>
+
+                </button>
+
+                <section class="painel-notificacoes"
+                    id="painelNotificacoes"
+                    aria-labelledby="tituloPainelNotificacoes"
+                    hidden>
+
+                    <div class="cabecalho-notificacoes">
+
+                        <div>
+                            <h2 id="tituloPainelNotificacoes">
+                                Notificações
+                            </h2>
+                            <p id="resumoNotificacoes">
+                                Você não possui notificações novas.
+                            </p>
+                        </div>
+
+                        <button type="button"
+                            class="botao-fechar-notificacoes"
+                            id="btnFecharNotificacoes"
+                            aria-label="Fechar notificações">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="lista-notificacoes" id="listaNotificacoes">
+
+                        <!--
+                            O JavaScript deverá inserir aqui as notificações
+                            geradas a partir dos dados reais do estoque.
+                            Cada item deverá informar tipo, produto/setor,
+                            data, prioridade e estado de leitura.
+                        -->
+
+                        <div class="estado-vazio" id="estadoVazioNotificacoes">
+                            <i class="fa-regular fa-bell-slash"></i>
+                            <strong>Nenhuma notificação</strong>
+                            <span>Os avisos do estoque aparecerão aqui.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="acoes-notificacoes">
+                        <button type="button"
+                            class="botao-marcar-notificacoes-lidas"
+                            id="btnMarcarTodasLidas">
+                            Marcar todas como lidas
+                        </button>
+                    </div>
+
+                </section>
+
+            </div>
+
             <div class="usuario-identificacao">
                 <i class="fa-solid fa-circle-user"></i>
 
@@ -161,6 +233,17 @@
                 </div>
             </article>
 
+            <article class="indicador indicador-vencidos">
+                <div class="indicador-icone">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </div>
+
+                <div class="indicador-informacao">
+                    <span>Produtos vencidos</span>
+                    <strong id="produtosVencidos">0</strong>
+                </div>
+            </article>
+
         </section>
 
 
@@ -168,6 +251,7 @@
         <section class="secao-produtos">
 
             <div class="secao-cabecalho">
+
                 <div>
                     <h2>Produtos em estoque</h2>
                     <p>
@@ -179,6 +263,7 @@
                     <i class="fa-solid fa-box"></i>
                     0 produtos
                 </span>
+
             </div>
 
 
@@ -186,17 +271,15 @@
 
                 <div class="grupo-formulario">
                     <label for="pesquisaProduto">Pesquisar produto</label>
-
                     <input
                         type="search"
                         id="pesquisaProduto"
                         name="pesquisaProduto"
-                        placeholder="Digite o nome ou identificação do produto">
+                        placeholder="Nome ou identificação do produto">
                 </div>
 
                 <div class="grupo-formulario">
                     <label for="filtroSetor">Setor</label>
-
                     <select id="filtroSetor" name="filtroSetor">
                         <option value="">Todos os setores</option>
                         <option value="S001">S001 - Grãos e farinhas</option>
@@ -216,7 +299,6 @@
 
                 <div class="grupo-formulario">
                     <label for="filtroTipo">Tipo de produto</label>
-
                     <select id="filtroTipo" name="filtroTipo">
                         <option value="">Todos os tipos</option>
                         <option value="Alimento">Alimento</option>
@@ -225,6 +307,17 @@
                         <option value="Limpeza">Limpeza</option>
                         <option value="Utensilio">Utensílio</option>
                         <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="filtroStatus">Situação</label>
+                    <select id="filtroStatus" name="filtroStatus">
+                        <option value="">Todas as situações</option>
+                        <option value="normal">Normal</option>
+                        <option value="estoque-baixo">Estoque baixo</option>
+                        <option value="proximo-vencimento">Próximo do vencimento</option>
+                        <option value="vencido">Vencido</option>
                     </select>
                 </div>
 
@@ -240,6 +333,32 @@
             </form>
 
 
+            <!-- ORDENAÇÃO E SELEÇÃO DE PRODUTOS -->
+            <div class="controles-tabela">
+
+                <div class="grupo-formulario grupo-ordenacao">
+                    <label for="ordenarProdutos">Ordenar por</label>
+                    <select id="ordenarProdutos" name="ordenarProdutos">
+                        <option value="nome-asc">Nome (A–Z)</option>
+                        <option value="nome-desc">Nome (Z–A)</option>
+                        <option value="quantidade-asc">Menor quantidade</option>
+                        <option value="quantidade-desc">Maior quantidade</option>
+                        <option value="validade-asc">Validade mais próxima</option>
+                        <option value="validade-desc">Validade mais distante</option>
+                    </select>
+                </div>
+
+                <div class="acoes-selecao-produtos" id="acoesSelecaoProdutos" aria-live="polite">
+                    <span id="contadorProdutosSelecionados">0 produtos selecionados</span>
+                    <button type="button"
+                        class="botao botao-secundario"
+                        id="btnLimparSelecaoProdutos">
+                        Limpar seleção
+                    </button>
+                </div>
+
+            </div>
+
             <!-- TABELA DE PRODUTOS -->
             <div class="tabela-container">
 
@@ -247,6 +366,11 @@
 
                     <thead>
                         <tr>
+                            <th class="coluna-selecao">
+                                <input type="checkbox"
+                                    id="selecionarTodosProdutos"
+                                    aria-label="Selecionar todos os produtos exibidos">
+                            </th>
                             <th>Identificação</th>
                             <th>Produto</th>
                             <th>Fornecedor</th>
@@ -255,13 +379,14 @@
                             <th>Quantidade</th>
                             <th>Validade</th>
                             <th>Status</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
 
                     <tbody id="tabelaControleEstoque">
 
                         <tr>
-                            <td colspan="8" class="estado-vazio">
+                            <td colspan="10" class="estado-vazio">
 
                                 <i class="fa-solid fa-box-open"></i>
 
@@ -289,7 +414,212 @@
         </section>
 
 
-        <!-- LEGENDA DE STATUS -->
+        <!-- DETALHES DO PRODUTO SELECIONADO -->
+        <section class="secao-detalhes"
+            id="painelDetalhesProduto"
+            aria-labelledby="tituloDetalhesProduto"
+            hidden>
+
+            <div class="secao-cabecalho">
+
+                <div>
+                    <h2 id="tituloDetalhesProduto">Detalhes do produto</h2>
+                    <p>Consulte as informações completas do produto selecionado.</p>
+                </div>
+
+                <button type="button"
+                    class="botao botao-secundario"
+                    id="btnFecharDetalhesProduto">
+                    <i class="fa-solid fa-xmark"></i>
+                    Fechar
+                </button>
+
+            </div>
+
+            <dl class="detalhes-produto-lista">
+
+                <div class="estatistica">
+                    <dt>Identificação</dt>
+                    <dd id="detalheIdentificacaoProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Nome do produto</dt>
+                    <dd id="detalheNomeProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Fornecedor</dt>
+                    <dd id="detalheFornecedorProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Tipo</dt>
+                    <dd id="detalheTipoProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Setor</dt>
+                    <dd id="detalheSetorProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Quantidade</dt>
+                    <dd id="detalheQuantidadeProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Validade</dt>
+                    <dd id="detalheValidadeProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Situação da validade</dt>
+                    <dd id="detalheSituacaoValidadeProduto">—</dd>
+                </div>
+
+                <div class="estatistica">
+                    <dt>Status do estoque</dt>
+                    <dd id="detalheStatusProduto">—</dd>
+                </div>
+
+            </dl>
+
+            <div class="acoes-formulario">
+
+                <button type="button"
+                    class="botao botao-principal"
+                    id="btnEditarProdutoDetalhes">
+                    <i class="fa-solid fa-pen"></i>
+                    Editar produto
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO DE EDIÇÃO DO PRODUTO -->
+        <section class="secao-cadastro"
+            id="painelEdicaoProduto"
+            aria-labelledby="tituloEdicaoProduto"
+            hidden>
+
+            <div class="secao-cabecalho">
+
+                <div>
+                    <h2 id="tituloEdicaoProduto">Editar produto</h2>
+                    <p>Altere as informações do produto selecionado.</p>
+                </div>
+
+                <button type="button"
+                    class="botao botao-secundario"
+                    id="btnCancelarEdicaoProduto">
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancelar
+                </button>
+
+            </div>
+
+            <form id="formEdicaoProduto" class="formulario-produto">
+
+                <input type="hidden"
+                    id="edicaoIdentificacaoProduto"
+                    name="identificacaoProduto">
+
+                <div class="grupo-formulario">
+                    <label for="edicaoNomeProduto">Nome do produto</label>
+                    <input type="text"
+                        id="edicaoNomeProduto"
+                        name="nomeProduto"
+                        required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="edicaoFornecedorProduto">Fornecedor</label>
+                    <input type="text"
+                        id="edicaoFornecedorProduto"
+                        name="fornecedorProduto"
+                        required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="edicaoTipoProduto">Tipo de produto</label>
+                    <select id="edicaoTipoProduto"
+                        name="tipoProduto"
+                        required>
+                        <option value="">Selecione o tipo</option>
+                        <option value="Alimento">Alimento</option>
+                        <option value="Bebida">Bebida</option>
+                        <option value="Higiene">Higiene</option>
+                        <option value="Limpeza">Limpeza</option>
+                        <option value="Utensilio">Utensílio</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="edicaoQuantidadeProduto">Quantidade</label>
+                    <input type="number"
+                        id="edicaoQuantidadeProduto"
+                        name="quantidadeProduto"
+                        min="0"
+                        step="1"
+                        required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="edicaoValidadeProduto">Data de validade</label>
+                    <input type="date"
+                        id="edicaoValidadeProduto"
+                        name="validadeProduto"
+                        required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="edicaoSetorProduto">Setor de armazenamento</label>
+                    <select id="edicaoSetorProduto"
+                        name="setorProduto"
+                        required>
+                        <option value="">Selecione o setor</option>
+                        <option value="S001">S001 - Grãos e farinhas</option>
+                        <option value="S002">S002 - Massas e macarrão</option>
+                        <option value="S003">S003 - Óleos e enlatados</option>
+                        <option value="S004">S004 - Temperos e especiarias</option>
+                        <option value="S005">S005 - Doces e guloseimas</option>
+                        <option value="S006">S006 - Chocolates e cereais</option>
+                        <option value="S007">S007 - Bebidas</option>
+                        <option value="S008">S008 - Biscoitos e bolachas</option>
+                        <option value="S009">S009 - Café e açúcar</option>
+                        <option value="S010">S010 - Utensílios</option>
+                        <option value="S011">S011 - Higiene</option>
+                        <option value="S012">S012 - Limpeza</option>
+                    </select>
+                </div>
+
+                <div class="acoes-formulario">
+
+                    <button type="button"
+                        class="botao botao-secundario"
+                        id="btnDescartarEdicaoProduto">
+                        Descartar alterações
+                    </button>
+
+                    <button type="submit"
+                        class="botao botao-principal"
+                        id="btnSalvarEdicaoProduto">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Salvar alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- INFORMAÇÕES SOBRE OS STATUS -->
         <section class="secao-orientacao">
 
             <div class="orientacao-icone">
@@ -300,15 +630,58 @@
                 <h3>Sobre os status do estoque</h3>
 
                 <p>
-                    Os indicadores de status ajudam a identificar produtos
-                    que precisam de acompanhamento. Os critérios e a atualização
-                    dessas informações serão implementados na lógica do sistema.
+                    Os indicadores ajudam a identificar produtos que precisam
+                    de acompanhamento. Produtos vencidos devem ser tratados
+                    separadamente dos produtos próximos do vencimento. Os
+                    limites de estoque baixo e o período de alerta de validade
+                    devem seguir os critérios configurados para o sistema.
                 </p>
             </div>
 
         </section>
 
     </main>
+
+
+    <!-- CONFIRMAÇÃO DE EXCLUSÃO -->
+    <dialog id="dialogConfirmarExclusao"
+        aria-labelledby="tituloConfirmarExclusao">
+
+        <form method="dialog" class="formulario-confirmacao">
+
+            <h2 id="tituloConfirmarExclusao">Excluir produto?</h2>
+
+            <p id="mensagemConfirmarExclusao">
+                Tem certeza de que deseja excluir este produto?
+                Confirme somente se desejar removê-lo do estoque.
+            </p>
+
+            <input type="hidden"
+                id="identificacaoProdutoExclusao"
+                name="identificacaoProdutoExclusao">
+
+            <div class="acoes-formulario">
+
+                <button type="submit"
+                    value="cancelar"
+                    class="botao botao-secundario"
+                    id="btnCancelarExclusaoProduto">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                    value="confirmar"
+                    class="botao botao-principal"
+                    id="btnConfirmarExclusaoProduto">
+                    <i class="fa-solid fa-trash"></i>
+                    Confirmar exclusão
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
 
 
     <!-- RODAPÉ -->
@@ -329,12 +702,11 @@
     </footer>
 
 
-    <!-- NOTIFICAÇÕES -->
+    <!-- NOTIFICAÇÕES DE RETORNO DO SISTEMA -->
     <div id="notificacoes"
         aria-live="polite"
         aria-atomic="true">
     </div>
 
 </body>
-
 </html>
