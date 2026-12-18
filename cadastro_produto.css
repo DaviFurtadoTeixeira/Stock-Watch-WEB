@@ -105,8 +105,8 @@ a:focus-visible {
 
 .logo-stockwatch {
     width: 180px;
-    max-width: 100%;
-    max-height: 110px;
+    max-width: 180%;
+    max-height: 180px;
     object-fit: contain;
 }
 
@@ -978,3 +978,2313 @@ a:focus-visible {
         transition: none !important;
     }
 }
+
+/* ========================================
+   STOCKWATCH - TEMA PREMIUM
+======================================== */
+
+:root {
+    --premium-borda: #304336;
+    --premium-fundo: #101a13;
+    --premium-superficie: #19231c;
+    --premium-verde: #4ade80;
+    --premium-brilho: rgba(34, 197, 94, 0.15);
+}
+
+
+/* ========================================
+   BACKGROUND TECNOLÓGICO
+======================================== */
+
+body {
+    background-color: #0c100e;
+
+    background-image:
+        radial-gradient(
+            ellipse at top right,
+            rgba(34, 197, 94, 0.12),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(34, 197, 94, 0.07),
+            transparent 40%
+        ),
+        linear-gradient(
+            rgba(34, 197, 94, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(34, 197, 94, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        45px 45px,
+        45px 45px;
+
+    background-attachment: fixed;
+}
+
+
+/* ========================================
+   CABEÇALHO PREMIUM
+======================================== */
+
+.cabecalho-principal {
+    background: rgba(12, 20, 14, 0.90);
+
+    backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(34, 197, 94, 0.15);
+
+    box-shadow:
+        0 5px 30px rgba(0, 0, 0, 0.3),
+        0 1px 15px rgba(34, 197, 94, 0.05);
+}
+
+.navegacao-link {
+    position: relative;
+}
+
+.navegacao-link.ativo {
+    background: linear-gradient(
+        135deg,
+        rgba(34, 197, 94, 0.15),
+        rgba(34, 197, 94, 0.05)
+    );
+
+    box-shadow:
+        inset 0 0 0 1px rgba(34, 197, 94, 0.2),
+        0 0 15px rgba(34, 197, 94, 0.05);
+}
+
+.navegacao-link.ativo::after {
+    content: "";
+
+    position: absolute;
+    bottom: -5px;
+    left: 25%;
+
+    width: 50%;
+    height: 2px;
+
+    background: var(--verde);
+    border-radius: 10px;
+
+    box-shadow: 0 0 10px var(--verde);
+}
+
+.botao-sair {
+    background: linear-gradient(
+        145deg,
+        rgba(239, 68, 68, 0.13),
+        rgba(239, 68, 68, 0.04)
+    );
+}
+
+.botao-sair:hover {
+    background: #ef4444;
+    color: white;
+
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+}
+
+
+/* ========================================
+   APRESENTAÇÃO DAS PÁGINAS
+======================================== */
+
+.apresentacao {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: linear-gradient(
+        110deg,
+        #1c3525,
+        #141a17 75%
+    );
+
+    border: 1px solid rgba(34, 197, 94, 0.2);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.apresentacao::before {
+    content: "";
+
+    position: absolute;
+    right: -60px;
+    top: -140px;
+
+    width: 400px;
+    height: 400px;
+
+    border: 1px solid rgba(34, 197, 94, 0.12);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(34, 197, 94, 0.035),
+        0 0 0 70px rgba(34, 197, 94, 0.025),
+        0 0 0 105px rgba(34, 197, 94, 0.015);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.apresentacao::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 25%;
+
+    width: 3px;
+    height: 50%;
+
+    background: #22c55e;
+    border-radius: 0 10px 10px 0;
+
+    box-shadow: 0 0 20px #22c55e;
+}
+
+
+/* ========================================
+   PAINÉIS PREMIUM
+======================================== */
+
+.secao-cadastro,
+.secao-produtos,
+.secao-armazem,
+.secao-detalhes {
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(34, 197, 94, 0.04),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            #19231c,
+            #141a17 65%
+        );
+
+    border: 1px solid var(--premium-borda);
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+
+/* ========================================
+   CANTOS LUMINOSOS
+======================================== */
+
+.secao-cadastro::before,
+.secao-produtos::before,
+.secao-armazem::before,
+.secao-detalhes::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 18px;
+
+    width: 120px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #22c55e,
+        transparent
+    );
+
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.25);
+
+    pointer-events: none;
+}
+
+.secao-cadastro::after,
+.secao-produtos::after,
+.secao-armazem::after,
+.secao-detalhes::after {
+    content: "";
+
+    position: absolute;
+    right: 18px;
+    bottom: 0;
+
+    width: 120px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(34, 197, 94, 0.5),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
+
+.secao-cabecalho h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.secao-cabecalho h2::before {
+    content: "";
+
+    width: 4px;
+    height: 24px;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        to bottom,
+        #86efac,
+        #16a34a
+    );
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+}
+
+.secao-cabecalho p {
+    padding-left: 16px;
+}
+
+
+/* ========================================
+   BOTÕES COM DEGRADÊ E REFLEXO
+======================================== */
+
+.botao-principal,
+#btnEntrar,
+#btnCriarConta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #4ade80,
+        #22c55e
+    );
+
+    color: #071b0e;
+
+    border: 1px solid rgba(134, 239, 172, 0.4);
+
+    box-shadow:
+        0 5px 20px rgba(34, 197, 94, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    transition: all 0.25s ease;
+}
+
+.botao-principal::before,
+#btnEntrar::before,
+#btnCriarConta::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.botao-principal:hover::before,
+#btnEntrar:hover::before,
+#btnCriarConta:hover::before {
+    animation: reflexoPremium 0.65s ease;
+}
+
+@keyframes reflexoPremium {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 150%;
+    }
+}
+
+.botao-principal:hover,
+#btnEntrar:hover,
+#btnCriarConta:hover {
+    background: linear-gradient(
+        135deg,
+        #86efac,
+        #22c55e
+    );
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 25px rgba(34, 197, 94, 0.30);
+}
+
+.botao-principal:active,
+#btnEntrar:active,
+#btnCriarConta:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: none;
+}
+
+.botao-principal:disabled,
+#btnEntrar:disabled,
+#btnCriarConta:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ========================================
+   BOTÕES SECUNDÁRIOS
+======================================== */
+
+.botao-secundario {
+    background: linear-gradient(
+        145deg,
+        #243329,
+        #19231c
+    );
+
+    border-color: #344b3b;
+}
+
+.botao-secundario:hover {
+    border-color: #22c55e;
+
+    box-shadow:
+        0 0 15px rgba(34, 197, 94, 0.08),
+        inset 0 0 15px rgba(34, 197, 94, 0.04);
+}
+
+
+/* ========================================
+   LOGIN E CADASTRO DE USUÁRIO
+======================================== */
+
+.pagina-autenticacao {
+    isolation: isolate;
+}
+
+.pagina-autenticacao .painel-apresentacao {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at bottom right,
+            rgba(34, 197, 94, 0.17),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at top left,
+            rgba(34, 197, 94, 0.06),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #1b3525,
+            #0c100e 85%
+        );
+
+    border-right: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+
+/* Grade geométrica do painel esquerdo */
+
+.pagina-autenticacao .painel-apresentacao::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(34, 197, 94, 0.05) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(34, 197, 94, 0.05) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+
+    mask-image: linear-gradient(
+        to top,
+        black,
+        transparent 90%
+    );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* Círculos decorativos do painel */
+
+.pagina-autenticacao .painel-apresentacao::after {
+    content: "";
+
+    position: absolute;
+    bottom: -170px;
+    right: -170px;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(34, 197, 94, 0.18);
+
+    box-shadow:
+        0 0 0 40px rgba(34, 197, 94, 0.04),
+        0 0 0 80px rgba(34, 197, 94, 0.025),
+        0 0 0 120px rgba(34, 197, 94, 0.015);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* ========================================
+   IDENTIDADE VISUAL DA AUTENTICAÇÃO
+======================================== */
+
+.pagina-autenticacao .logo-stockwatch {
+    filter: drop-shadow(
+        0 5px 15px rgba(34, 197, 94, 0.10)
+    );
+}
+
+.apresentacao-conteudo h1 {
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.apresentacao-conteudo h1::after {
+    content: "";
+
+    display: block;
+
+    width: 85px;
+    height: 4px;
+
+    margin-top: 26px;
+
+    background: linear-gradient(
+        90deg,
+        #4ade80,
+        rgba(34, 197, 94, 0.05)
+    );
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+
+
+/* ========================================
+   PAINEL DIREITO DA AUTENTICAÇÃO
+======================================== */
+
+.pagina-autenticacao .painel-formulario {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(34, 197, 94, 0.045),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            #18231c,
+            #141a17 60%
+        );
+}
+
+.pagina-autenticacao .painel-formulario::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 160px;
+    height: 2px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #22c55e,
+        transparent
+    );
+
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   IDENTIFICADORES DAS PÁGINAS
+======================================== */
+
+.identificador-pagina {
+    width: fit-content;
+    padding: 7px 12px;
+
+    background: rgba(34, 197, 94, 0.07);
+
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    border-radius: 6px;
+
+    color: #4ade80;
+}
+
+
+/* ========================================
+   CAMPOS DOS FORMULÁRIOS
+======================================== */
+
+.formulario-autenticacao input,
+#formCadastroUsuario input,
+.formulario-produto input,
+.formulario-produto select,
+.filtros-estoque input,
+.filtros-estoque select {
+    background-color: #0e1610;
+
+    border: 1px solid #324637;
+    border-radius: 10px;
+
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.25s ease;
+}
+
+.formulario-autenticacao input:hover,
+#formCadastroUsuario input:hover,
+.formulario-produto input:hover,
+.formulario-produto select:hover,
+.filtros-estoque input:hover,
+.filtros-estoque select:hover {
+    border-color: #4a7055;
+}
+
+.formulario-autenticacao input:focus,
+#formCadastroUsuario input:focus,
+.formulario-produto input:focus,
+.formulario-produto select:focus,
+.filtros-estoque input:focus,
+.filtros-estoque select:focus {
+    background-color: #122017;
+
+    border-color: #22c55e;
+
+    box-shadow:
+        0 0 0 3px rgba(34, 197, 94, 0.08),
+        0 0 20px rgba(34, 197, 94, 0.05);
+
+    outline: none;
+}
+
+
+/* Campos válidos */
+
+.formulario-autenticacao input.valido,
+.formulario-produto input.valido {
+    border-color: #22c55e;
+
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.08);
+}
+
+
+/* Campos inválidos */
+
+.formulario-autenticacao input.erro,
+.formulario-autenticacao input[aria-invalid="true"],
+#formCadastroUsuario input.erro,
+#formCadastroUsuario input[aria-invalid="true"],
+.formulario-produto input.erro,
+.formulario-produto input[aria-invalid="true"],
+.formulario-produto select.erro {
+    border-color: #ef4444;
+
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+
+/* ========================================
+   LINKS DO LOGIN E DO CADASTRO
+======================================== */
+
+.alternativa-autenticacao a {
+    position: relative;
+}
+
+.alternativa-autenticacao a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+
+    width: 0;
+    height: 2px;
+
+    background: #4ade80;
+
+    transition: width 0.25s ease;
+}
+
+.alternativa-autenticacao a:hover {
+    color: #86efac;
+    text-decoration: none;
+}
+
+.alternativa-autenticacao a:hover::after {
+    width: 100%;
+}
+
+
+/* ========================================
+   CADASTRO DE PRODUTOS
+======================================== */
+
+#formCadastroProduto .grupo-formulario {
+    padding: 15px;
+
+    background: rgba(12, 16, 14, 0.3);
+
+    border: 1px solid rgba(34, 197, 94, 0.07);
+    border-radius: 12px;
+
+    transition: all 0.25s ease;
+}
+
+#formCadastroProduto .grupo-formulario:focus-within {
+    background: rgba(34, 197, 94, 0.025);
+
+    border-color: rgba(34, 197, 94, 0.25);
+}
+
+
+/* Ícones ao lado dos nomes dos campos */
+
+#formCadastroProduto label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#formCadastroProduto label::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 14px;
+
+    color: #4ade80;
+}
+
+
+/* Nome do produto */
+
+#formCadastroProduto label[for="nomeProduto"]::before {
+    content: "\f466";
+}
+
+
+/* Fornecedor */
+
+#formCadastroProduto label[for="fornecedorProduto"]::before {
+    content: "\f0d1";
+}
+
+
+/* Tipo do produto */
+
+#formCadastroProduto label[for="tipoProduto"]::before {
+    content: "\f5fd";
+}
+
+
+/* Quantidade */
+
+#formCadastroProduto label[for="quantidadeProduto"]::before {
+    content: "\f292";
+}
+
+
+/* Validade */
+
+#formCadastroProduto label[for="validadeProduto"]::before {
+    content: "\f133";
+}
+
+
+/* Setor */
+
+#formCadastroProduto label[for="setorProduto"]::before {
+    content: "\f494";
+}
+
+
+/* ========================================
+   AÇÕES DO FORMULÁRIO DE PRODUTO
+======================================== */
+
+.formulario-produto .acoes-formulario {
+    padding: 24px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(34, 197, 94, 0.02),
+        rgba(34, 197, 94, 0.06)
+    );
+
+    border: 1px solid rgba(34, 197, 94, 0.12);
+    border-radius: 12px;
+}
+
+#btnLimparFormulario:hover,
+#btnLimparFiltros:hover {
+    color: #facc15;
+    border-color: #facc15;
+
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.08);
+}
+
+
+/* ========================================
+   CONTROLE DE PRODUTOS - INDICADORES
+======================================== */
+
+.indicador {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #1e2d23,
+        #141a17 70%
+    );
+
+    border: 1px solid #304336;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.indicador::after {
+    content: "";
+
+    position: absolute;
+    right: -30px;
+    bottom: -35px;
+
+    width: 100px;
+    height: 100px;
+
+    border: 1px solid rgba(34, 197, 94, 0.1);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.indicador-icone {
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 20%,
+        transparent
+    );
+
+    box-shadow:
+        inset 0 0 15px rgba(34, 197, 94, 0.04),
+        0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.indicador-informacao strong {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}
+
+.indicador:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.25),
+        0 0 20px rgba(34, 197, 94, 0.05);
+}
+
+
+/* ========================================
+   INDICADOR DE VENCIMENTO
+======================================== */
+
+.indicador:has(#produtosProximosVencimento) {
+    background: linear-gradient(
+        145deg,
+        #302b1b,
+        #141a17 75%
+    );
+}
+
+.indicador:has(#produtosProximosVencimento) .indicador-icone {
+    color: #facc15;
+
+    background: rgba(250, 204, 21, 0.08);
+}
+
+.indicador:has(#produtosProximosVencimento):hover {
+    border-color: rgba(250, 204, 21, 0.4);
+}
+
+
+/* ========================================
+   INDICADOR DE ESTOQUE BAIXO
+======================================== */
+
+.indicador:has(#produtosEstoqueBaixo) {
+    background: linear-gradient(
+        145deg,
+        #30201e,
+        #141a17 75%
+    );
+}
+
+.indicador:has(#produtosEstoqueBaixo) .indicador-icone {
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+}
+
+.indicador:has(#produtosEstoqueBaixo):hover {
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+
+/* ========================================
+   CONTROLE DE PRODUTOS - FILTROS
+======================================== */
+
+.filtros-estoque {
+    background: linear-gradient(
+        145deg,
+        #1d2c22,
+        #151d17
+    );
+
+    border: 1px solid #304336;
+    border-radius: 14px;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+
+/* ========================================
+   TABELA PREMIUM
+======================================== */
+
+.tabela-container {
+    border-color: #304336;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tabela-produtos thead {
+    background: linear-gradient(
+        90deg,
+        #1c2c21,
+        #17251c
+    );
+}
+
+.tabela-produtos th {
+    color: #adc7b6;
+
+    border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+    letter-spacing: 0.7px;
+}
+
+.tabela-produtos tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.012);
+}
+
+.tabela-produtos tbody tr:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(34, 197, 94, 0.07),
+        rgba(34, 197, 94, 0.025)
+    );
+}
+
+.tabela-produtos tbody tr:hover td:first-child:not(.estado-vazio) {
+    box-shadow: inset 3px 0 0 #22c55e;
+}
+
+
+/* ========================================
+   BADGES DE STATUS
+======================================== */
+
+.status-badge {
+    font-weight: 600;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.status-badge.normal,
+.status-badge.regular,
+.status-badge.disponivel {
+    background: linear-gradient(
+        135deg,
+        rgba(34, 197, 94, 0.15),
+        rgba(34, 197, 94, 0.04)
+    );
+
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #4ade80;
+}
+
+.status-badge.atencao,
+.status-badge.proximo-vencimento {
+    background: linear-gradient(
+        135deg,
+        rgba(250, 204, 21, 0.15),
+        rgba(250, 204, 21, 0.04)
+    );
+
+    border-color: rgba(250, 204, 21, 0.25);
+    color: #facc15;
+}
+
+.status-badge.critico,
+.status-badge.vencido,
+.status-badge.estoque-baixo {
+    background: linear-gradient(
+        135deg,
+        rgba(239, 68, 68, 0.15),
+        rgba(239, 68, 68, 0.04)
+    );
+
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #ef4444;
+}
+
+
+/* ========================================
+   ESTADO VAZIO DA TABELA
+======================================== */
+
+.tabela-produtos .estado-vazio {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(34, 197, 94, 0.045),
+        transparent 70%
+    );
+}
+
+.estado-vazio > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 22px;
+
+    background: rgba(34, 197, 94, 0.06);
+    color: #4c9b65;
+
+    border: 1px dashed rgba(34, 197, 94, 0.25);
+    border-radius: 24px;
+
+    font-size: 34px;
+}
+
+
+/* ========================================
+   SEÇÕES DE ORIENTAÇÃO
+======================================== */
+
+.secao-orientacao {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        100deg,
+        rgba(34, 197, 94, 0.08),
+        rgba(34, 197, 94, 0.015)
+    );
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.orientacao-icone {
+    background: linear-gradient(
+        145deg,
+        rgba(34, 197, 94, 0.18),
+        rgba(34, 197, 94, 0.04)
+    );
+
+    border: 1px solid rgba(34, 197, 94, 0.2);
+
+    color: #4ade80;
+}
+
+
+/* ========================================
+   NOTIFICAÇÕES PREMIUM
+======================================== */
+
+.notificacao {
+    position: relative;
+    overflow: hidden;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.notificacao.sucesso {
+    background: linear-gradient(
+        135deg,
+        #203829,
+        #142019
+    );
+}
+
+.notificacao.erro {
+    background: linear-gradient(
+        135deg,
+        #362020,
+        #211717
+    );
+}
+
+.notificacao.aviso {
+    background: linear-gradient(
+        135deg,
+        #38321d,
+        #201e15
+    );
+}
+
+
+/* ========================================
+   RODAPÉ DECORADO
+======================================== */
+
+.rodape {
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(34, 197, 94, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            rgba(34, 197, 94, 0.025) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at bottom,
+            #14291c,
+            #0a0e0b 80%
+        );
+
+    background-size:
+        35px 35px,
+        35px 35px,
+        100% 100%;
+
+    border-top: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.rodape::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 30%;
+
+    width: 40%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #22c55e,
+        transparent
+    );
+
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .pagina-autenticacao .painel-apresentacao {
+        border-right: none;
+        border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .apresentacao-conteudo h1::after {
+        display: none;
+    }
+
+    .identificador-pagina {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    #formCadastroProduto .grupo-formulario {
+        padding: 12px;
+    }
+
+    .formulario-produto .acoes-formulario {
+        padding: 15px;
+    }
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ========================================
+   CENTRAL DE NOTIFICAÇÕES - STOCKWATCH
+======================================== */
+
+.menu-notificacoes {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   BOTÃO DO SINO
+======================================== */
+
+.botao-notificacoes {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: linear-gradient(
+        145deg,
+        #203024,
+        #17211a
+    );
+
+    color: #94a39a;
+
+    border: 1px solid #34483a;
+    border-radius: 12px;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.botao-notificacoes:hover {
+    color: #4ade80;
+    border-color: #22c55e;
+
+    background: #203c2b;
+
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.12);
+}
+
+.botao-notificacoes:active {
+    transform: scale(0.93);
+}
+
+.botao-notificacoes[aria-expanded="true"] {
+    color: #4ade80;
+
+    background: rgba(34, 197, 94, 0.12);
+    border-color: #22c55e;
+
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
+}
+
+
+/* ========================================
+   ANIMAÇÃO DO SINO
+======================================== */
+
+.botao-notificacoes:hover i {
+    animation: balancarSino 0.6s ease;
+    transform-origin: top center;
+}
+
+@keyframes balancarSino {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-15deg);
+    }
+
+    50% {
+        transform: rotate(15deg);
+    }
+
+    75% {
+        transform: rotate(-8deg);
+    }
+}
+
+
+/* ========================================
+   CONTADOR DE NOTIFICAÇÕES
+======================================== */
+
+.contador-notificacoes {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 21px;
+    height: 21px;
+
+    padding: 0 5px;
+
+    background: linear-gradient(
+        145deg,
+        #f87171,
+        #dc2626
+    );
+
+    color: white;
+
+    border: 2px solid #141a17;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+/* Oculta o contador quando não há notificações */
+
+.contador-notificacoes[hidden],
+.contador-notificacoes[aria-label="0 notificações não lidas"] {
+    display: none;
+}
+
+
+/* ========================================
+   PAINEL FLUTUANTE
+======================================== */
+
+.painel-notificacoes {
+    position: absolute;
+
+    top: calc(100% + 18px);
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 400px;
+    max-width: calc(100vw - 32px);
+
+    background: linear-gradient(
+        145deg,
+        #1b2920,
+        #141a17 75%
+    );
+
+    border: 1px solid #34523d;
+    border-radius: 16px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(34, 197, 94, 0.06);
+
+    z-index: 1000;
+
+    animation: abrirPainelNotificacoes 0.25s ease;
+}
+
+/* Respeita o atributo hidden do HTML */
+
+.painel-notificacoes[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   SETA DO PAINEL
+======================================== */
+
+.painel-notificacoes::before {
+    content: "";
+
+    position: absolute;
+    top: -7px;
+    right: 16px;
+
+    width: 12px;
+    height: 12px;
+
+    background: #1b2920;
+
+    border-top: 1px solid #34523d;
+    border-left: 1px solid #34523d;
+
+    transform: rotate(45deg);
+}
+
+
+/* Linha luminosa superior */
+
+.painel-notificacoes::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 15px;
+
+    width: 100px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #22c55e,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   ANIMAÇÃO DE ABERTURA
+======================================== */
+
+@keyframes abrirPainelNotificacoes {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-8px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ========================================
+   CABEÇALHO DAS NOTIFICAÇÕES
+======================================== */
+
+.cabecalho-notificacoes {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 22px;
+
+    border-bottom: 1px solid rgba(34, 197, 94, 0.12);
+}
+
+.cabecalho-notificacoes h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #f1f5f2;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.cabecalho-notificacoes h2::before {
+    content: "";
+
+    width: 3px;
+    height: 20px;
+
+    background: #22c55e;
+    border-radius: 10px;
+
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+.cabecalho-notificacoes p {
+    color: #94a39a;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   BOTÃO FECHAR
+======================================== */
+
+.botao-fechar-notificacoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.035);
+    color: #94a39a;
+
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.botao-fechar-notificacoes:hover {
+    background: rgba(239, 68, 68, 0.1);
+
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+
+/* ========================================
+   LISTA DE NOTIFICAÇÕES
+======================================== */
+
+.lista-notificacoes {
+    display: flex;
+    flex-direction: column;
+
+    max-height: min(370px, 45vh);
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #34483a transparent;
+}
+
+
+/* ========================================
+   ITEM DE NOTIFICAÇÃO
+======================================== */
+
+.item-notificacao {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 18px 20px;
+
+    background: transparent;
+
+    border-bottom: 1px solid var(--borda, #29382e);
+
+    transition: all 0.25s ease;
+}
+
+.item-notificacao:last-child {
+    border-bottom: none;
+}
+
+.item-notificacao:hover {
+    background: rgba(34, 197, 94, 0.045);
+}
+
+
+/* Notificação não lida */
+
+.item-notificacao.nao-lida {
+    background: linear-gradient(
+        90deg,
+        rgba(34, 197, 94, 0.075),
+        rgba(34, 197, 94, 0.015)
+    );
+}
+
+.item-notificacao.nao-lida::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: #22c55e;
+}
+
+.item-notificacao.nao-lida::after {
+    content: "";
+
+    position: absolute;
+    top: 20px;
+    right: 15px;
+
+    width: 7px;
+    height: 7px;
+
+    background: #22c55e;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+
+/* ========================================
+   ÍCONES DAS NOTIFICAÇÕES
+======================================== */
+
+.notificacao-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    background: rgba(34, 197, 94, 0.10);
+    color: #4ade80;
+
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    border-radius: 12px;
+
+    font-size: 18px;
+}
+
+
+/* Notificação de sucesso */
+
+.item-notificacao.sucesso .notificacao-icone {
+    background: rgba(34, 197, 94, 0.10);
+    color: #4ade80;
+
+    border-color: rgba(34, 197, 94, 0.20);
+}
+
+
+/* Notificação de atenção */
+
+.item-notificacao.aviso .notificacao-icone {
+    background: rgba(250, 204, 21, 0.10);
+    color: #facc15;
+
+    border-color: rgba(250, 204, 21, 0.20);
+}
+
+
+/* Notificação crítica */
+
+.item-notificacao.critico .notificacao-icone,
+.item-notificacao.erro .notificacao-icone {
+    background: rgba(239, 68, 68, 0.10);
+    color: #ef4444;
+
+    border-color: rgba(239, 68, 68, 0.20);
+}
+
+
+/* ========================================
+   TEXTOS DAS NOTIFICAÇÕES
+======================================== */
+
+.notificacao-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex: 1;
+    min-width: 0;
+
+    padding-right: 12px;
+}
+
+.notificacao-conteudo strong {
+    color: #f1f5f2;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.notificacao-conteudo p {
+    color: #94a39a;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.notificacao-data {
+    color: #758c7c;
+
+    font-size: 11px;
+}
+
+.item-notificacao.lida {
+    background: transparent;
+}
+
+
+/* ========================================
+   ESTADO SEM NOTIFICAÇÕES
+======================================== */
+
+.painel-notificacoes .estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 20px;
+
+    text-align: center;
+}
+
+.painel-notificacoes .estado-vazio > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+
+    margin-bottom: 18px;
+
+    background: rgba(34, 197, 94, 0.05);
+    color: #4c9b65;
+
+    border: 1px dashed rgba(34, 197, 94, 0.25);
+    border-radius: 22px;
+
+    font-size: 30px;
+}
+
+.painel-notificacoes .estado-vazio strong {
+    color: #f1f5f2;
+    font-size: 15px;
+
+    margin-bottom: 5px;
+}
+
+.painel-notificacoes .estado-vazio span {
+    color: #94a39a;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   RODAPÉ DO PAINEL
+======================================== */
+
+.acoes-notificacoes {
+    padding: 15px 20px;
+
+    background: rgba(12, 16, 14, 0.25);
+
+    border-top: 1px solid #29382e;
+    border-radius: 0 0 16px 16px;
+}
+
+
+/* ========================================
+   MARCAR TODAS COMO LIDAS
+======================================== */
+
+.botao-marcar-notificacoes-lidas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+
+    padding: 11px 14px;
+
+    background: rgba(34, 197, 94, 0.06);
+    color: #4ade80;
+
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.botao-marcar-notificacoes-lidas::before {
+    content: "\f560";
+
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 13px;
+}
+
+.botao-marcar-notificacoes-lidas:hover {
+    background: #22c55e;
+    color: #071b0e;
+
+    border-color: #22c55e;
+
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
+}
+
+.botao-marcar-notificacoes-lidas:active {
+    transform: scale(0.97);
+}
+
+.botao-marcar-notificacoes-lidas:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .botao-notificacoes {
+        width: 40px;
+        height: 40px;
+
+        font-size: 17px;
+        border-radius: 10px;
+    }
+
+    .painel-notificacoes {
+        position: fixed;
+
+        top: 85px;
+        right: 12px;
+        left: auto;
+
+        width: 400px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .painel-notificacoes::before {
+        display: none;
+    }
+
+    .lista-notificacoes {
+        max-height: 45vh;
+    }
+
+    .cabecalho-notificacoes {
+        padding: 18px;
+    }
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .painel-notificacoes,
+    .botao-notificacoes:hover i {
+        animation: none;
+    }
+}
+
+
+
+/* ==========================================================
+   STOCKWATCH | PADRONIZAÇÃO VISUAL COMPARTILHADA
+   Mesmas regras nas três páginas. Não depende de outro CSS.
+========================================================== */
+:root {
+    --fundo: #0c100e;
+    --superficie: #141a17;
+    --superficie-secundaria: #1b231e;
+    --borda: #29382e;
+    --verde: #22c55e;
+    --verde-hover: #16a34a;
+    --verde-claro: #4ade80;
+    --verde-suave: rgba(34,197,94,.10);
+    --texto: #f1f5f2;
+    --texto-secundario: #94a39a;
+    --amarelo: #facc15;
+    --vermelho: #ef4444;
+    --sombra: 0 10px 30px rgba(0,0,0,.24);
+    --transicao: .25s ease;
+    --premium-borda: #304336;
+    --premium-fundo: #101a13;
+    --premium-superficie: #19231c;
+    --premium-verde: #4ade80;
+    --premium-brilho: rgba(34,197,94,.15);
+    --largura-logo: 190px;
+    --altura-logo: 70px;
+}
+body, body:has(.grade-setores) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--fundo);
+    background-image: radial-gradient(ellipse at top right,rgba(34,197,94,.12),transparent 40%),
+        radial-gradient(ellipse at bottom left,rgba(34,197,94,.07),transparent 40%),
+        linear-gradient(rgba(34,197,94,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(34,197,94,.025) 1px,transparent 1px);
+    background-size: 100% 100%,100% 100%,45px 45px,45px 45px;
+    background-attachment: fixed;
+    color: var(--texto);
+    font-family: "Segoe UI",Arial,sans-serif;
+    line-height: 1.5;
+}
+.conteudo-principal {
+    width: 92%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 35px 0 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Cabeçalho: três colunas, navegação centralizada. */
+.cabecalho-principal {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    align-items: center;
+    justify-content: normal;
+    gap: 24px;
+    min-height: 95px;
+    padding: 12px 4%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    isolation: isolate;
+    overflow: visible;
+    background: radial-gradient(ellipse at top left,rgba(34,197,94,.13),transparent 35%),
+        radial-gradient(ellipse at top right,rgba(34,197,94,.08),transparent 30%),
+        linear-gradient(110deg,rgba(22,39,28,.97),rgba(12,18,14,.97) 40%,rgba(12,18,14,.97) 60%,rgba(22,39,28,.97));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(34,197,94,.2);
+    box-shadow: 0 8px 40px rgba(0,0,0,.35),0 2px 20px rgba(34,197,94,.05);
+}
+.cabecalho-principal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(34,197,94,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(34,197,94,.035) 1px,transparent 1px);
+    background-size: 25px 25px;
+    mask-image: linear-gradient(90deg,black,transparent 40%,transparent 60%,black);
+    z-index: -1;
+    pointer-events: none;
+}
+.cabecalho-principal::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 4%;
+    width: 92%;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,rgba(34,197,94,.3),#22c55e,rgba(34,197,94,.3),transparent);
+    box-shadow: 0 0 15px rgba(34,197,94,.3);
+    pointer-events: none;
+}
+.cabecalho-principal .marca {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    min-width: 0;
+    max-width: 100%;
+    padding-right: 18px;
+    flex-shrink: 1;
+}
+.cabecalho-principal .marca::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 15%;
+    width: 1px;
+    height: 70%;
+    background: linear-gradient(transparent,rgba(34,197,94,.35),transparent);
+    pointer-events: none;
+}
+.cabecalho-principal .logo-stockwatch {
+    display: block;
+    width: var(--largura-logo);
+    height: var(--altura-logo);
+    max-width: 100%;
+    max-height: none;
+    object-fit: contain;
+    object-position: left center;
+    filter: drop-shadow(0 4px 12px rgba(34,197,94,.10));
+    transition: transform .3s ease,filter .3s ease;
+}
+.cabecalho-principal .logo-stockwatch:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 15px rgba(34,197,94,.30));
+}
+.cabecalho-principal .navegacao-principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    width: auto;
+    min-width: 0;
+    gap: 6px;
+    padding: 6px;
+    background: rgba(8,14,10,.45);
+    border: 1px solid rgba(34,197,94,.12);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,.2);
+}
+.cabecalho-principal .navegacao-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 12px 16px;
+    color: var(--texto-secundario);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--transicao);
+}
+.cabecalho-principal .navegacao-link i {font-size: 16px;transition:var(--transicao);}
+.cabecalho-principal .navegacao-link:hover {color:var(--verde-claro);background:rgba(34,197,94,.06);border-color:rgba(34,197,94,.10);}
+.cabecalho-principal .navegacao-link:hover i {transform:translateY(-2px);}
+.cabecalho-principal .navegacao-link.ativo,
+.cabecalho-principal .navegacao-link[aria-current="page"] {
+    color: var(--verde-claro);
+    background: linear-gradient(145deg,rgba(34,197,94,.18),rgba(34,197,94,.05));
+    border-color: rgba(34,197,94,.25);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04),0 0 15px rgba(34,197,94,.05);
+}
+.cabecalho-principal .navegacao-link.ativo::after,
+.cabecalho-principal .navegacao-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 25%;
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,#4ade80,transparent);
+    box-shadow: 0 0 10px rgba(34,197,94,.4);
+}
+.cabecalho-principal .usuario-menu {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: end;
+    gap: 12px;
+    min-width: 0;
+}
+.cabecalho-principal .usuario-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid rgba(34,197,94,.13);
+    border-radius: 12px;
+    min-width: 0;
+}
+.cabecalho-principal .usuario-identificacao > i {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: linear-gradient(145deg,#294c33,#14291c);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,.25);
+    border-radius: 50%;
+    font-size: 23px;
+}
+.cabecalho-principal .usuario-identificacao div {min-width:0;}
+.cabecalho-principal .usuario-identificacao strong {font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cabecalho-principal .usuario-identificacao span {font-size:11px;color:var(--texto-secundario);white-space:nowrap;}
+.cabecalho-principal .botao-sair {
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    flex-shrink:0;min-height:44px;padding:10px 13px;
+    background:linear-gradient(145deg,rgba(239,68,68,.12),rgba(239,68,68,.035));
+    color:#f87171;border:1px solid rgba(239,68,68,.25);border-radius:10px;
+    font-size:13px;font-weight:600;transition:var(--transicao);
+}
+.cabecalho-principal .botao-sair:hover {background:linear-gradient(145deg,#f87171,#dc2626);color:white;box-shadow:0 0 20px rgba(239,68,68,.25);}
+.cabecalho-principal .botao-sair:active {transform:scale(.96);}
+/* Compatível também com sino como filho direto do cabeçalho. */
+.cabecalho-principal:has(> .menu-notificacoes) {grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);}
+.cabecalho-principal > .menu-notificacoes {grid-column:3;grid-row:1;justify-self:end;}
+.cabecalho-principal:has(> .menu-notificacoes) .usuario-menu {grid-column:4;}
+
+/* Apresentação e títulos */
+.apresentacao {
+    position:relative;isolation:isolate;overflow:hidden;
+    display:flex;align-items:center;justify-content:space-between;gap:25px;
+    padding:35px;border:1px solid rgba(34,197,94,.2);border-radius:18px;
+    background:linear-gradient(110deg,#1c3525,#141a17 75%);
+    box-shadow:var(--sombra);
+}
+.apresentacao::before {
+    content:"";position:absolute;right:-60px;top:-140px;width:400px;height:400px;
+    border:1px solid rgba(34,197,94,.12);border-radius:50%;
+    box-shadow:0 0 0 35px rgba(34,197,94,.035),0 0 0 70px rgba(34,197,94,.025),0 0 0 105px rgba(34,197,94,.015);
+    z-index:-1;pointer-events:none;
+}
+.apresentacao::after {content:"";position:absolute;left:0;top:25%;width:3px;height:50%;background:var(--verde);border-radius:0 10px 10px 0;box-shadow:0 0 20px var(--verde);}
+.identificador-pagina {
+    display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:7px 12px;
+    background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.15);border-radius:6px;
+    color:var(--verde-claro);font-size:11px;font-weight:700;letter-spacing:1.3px;margin-bottom:12px;
+}
+.apresentacao h1 {font-size:clamp(28px,3vw,38px);font-weight:700;letter-spacing:-1px;margin-bottom:8px;}
+.apresentacao p {max-width:650px;color:var(--texto-secundario);font-size:15px;line-height:1.7;}
+.apresentacao-acoes {display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
+.secao-cadastro,.secao-armazem,.secao-detalhes,.secao-produtos {
+    position:relative;padding:28px;
+    background:radial-gradient(ellipse at top right,rgba(34,197,94,.04),transparent 50%),linear-gradient(145deg,#19231c,#141a17 65%);
+    border:1px solid var(--premium-borda);border-radius:18px;
+    box-shadow:var(--sombra),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.secao-cadastro::before,.secao-armazem::before,.secao-detalhes::before,.secao-produtos::before,
+.secao-cadastro::after,.secao-armazem::after,.secao-detalhes::after,.secao-produtos::after {
+    content:"";position:absolute;width:110px;height:2px;
+    background:linear-gradient(90deg,transparent,#22c55e,transparent);
+    pointer-events:none;
+}
+.secao-cadastro::before,.secao-armazem::before,.secao-detalhes::before,.secao-produtos::before {top:0;left:18px;box-shadow:0 0 15px rgba(34,197,94,.25);}
+.secao-cadastro::after,.secao-armazem::after,.secao-detalhes::after,.secao-produtos::after {bottom:0;right:18px;opacity:.5;}
+.secao-cabecalho {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;}
+.secao-cabecalho h2 {display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700;letter-spacing:-.4px;margin-bottom:5px;}
+.secao-cabecalho h2::before {content:"";width:4px;height:24px;flex-shrink:0;background:linear-gradient(#86efac,#16a34a);border-radius:10px;box-shadow:0 0 12px rgba(34,197,94,.4);}
+.secao-cabecalho p {font-size:14px;color:var(--texto-secundario);padding-left:16px;}
+.contador-setores {display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--verde-suave);color:var(--verde-claro);border:1px solid rgba(34,197,94,.2);border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;}
+
+/* Botões com reflexo */
+.botao {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 20px;border:1px solid transparent;border-radius:9px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:var(--transicao);}
+.botao-principal {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#4ade80,#22c55e);color:#071b0e;border-color:rgba(134,239,172,.4);box-shadow:0 5px 20px rgba(34,197,94,.18),inset 0 1px 0 rgba(255,255,255,.2);}
+.botao-principal::before {content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);pointer-events:none;z-index:-1;}
+.botao-principal:hover::before {animation:reflexoCoeso .65s ease;}
+@keyframes reflexoCoeso {from{left:-100%;}to{left:150%;}}
+.botao-principal:hover {background:linear-gradient(135deg,#86efac,#22c55e);transform:translateY(-2px);box-shadow:0 7px 25px rgba(34,197,94,.30);}
+.botao-secundario {background:linear-gradient(145deg,#243329,#19231c);color:var(--texto);border-color:#344b3b;}
+.botao-secundario:hover {border-color:var(--verde);color:var(--verde);box-shadow:0 0 15px rgba(34,197,94,.08);transform:translateY(-2px);}
+.botao:active {transform:translateY(2px) scale(.98);box-shadow:none;}
+.botao:disabled {opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* Indicadores e tabelas comuns */
+.indicadores-gerais {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+.indicador {position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:24px;background:linear-gradient(145deg,#1e2d23,#141a17 70%);border:1px solid var(--premium-borda);border-radius:14px;box-shadow:var(--sombra);}
+.indicador-icone {width:52px;height:52px;display:grid;place-items:center;flex-shrink:0;background:var(--verde-suave);color:var(--verde-claro);border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;font-size:23px;}
+.indicador-icone i {font-size:inherit;}
+.indicador-informacao {display:flex;flex-direction:column;gap:6px;min-width:0;}
+.indicador-informacao span {font-size:13px;color:var(--texto-secundario);}
+.indicador-informacao strong {font-size:30px;color:var(--texto);line-height:1.1;letter-spacing:-.8px;font-variant-numeric:tabular-nums;}
+.tabela-container {width:100%;overflow-x:auto;border:1px solid var(--premium-borda);border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.15);}
+.tabela-produtos {width:100%;border-collapse:collapse;font-size:14px;text-align:left;}
+.tabela-produtos thead {background:linear-gradient(90deg,#1c2c21,#17251c);}
+.tabela-produtos th {padding:18px 20px;color:#adc7b6;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;white-space:nowrap;border-bottom:1px solid rgba(34,197,94,.2);}
+.tabela-produtos td {padding:17px 20px;border-top:1px solid var(--borda);vertical-align:middle;}
+.tabela-produtos tbody tr:nth-child(even) {background:rgba(255,255,255,.012);}
+.tabela-produtos tbody tr:hover {background:linear-gradient(90deg,rgba(34,197,94,.07),rgba(34,197,94,.025));}
+.tabela-produtos .estado-vazio {padding:55px 20px;text-align:center;background:radial-gradient(ellipse at center,rgba(34,197,94,.045),transparent 70%);}
+.estado-vazio > i {display:flex;align-items:center;justify-content:center;width:85px;height:85px;margin:0 auto 22px;background:rgba(34,197,94,.06);color:#4c9b65;border:1px dashed rgba(34,197,94,.25);border-radius:24px;font-size:34px;}
+
+/* Rodapé e avisos flutuantes */
+.rodape {position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 20px;text-align:center;background:radial-gradient(ellipse at bottom,#14291c,#0a0e0b 80%);border-top:1px solid rgba(34,197,94,.15);}
+.rodape::before {content:"";position:absolute;top:0;left:30%;width:40%;height:1px;background:linear-gradient(90deg,transparent,var(--verde),transparent);box-shadow:0 0 10px rgba(34,197,94,.25);}
+.rodape-marca .logo-stockwatch {width:145px;max-width:100%;height:45px;max-height:45px;object-fit:contain;}
+.rodape p {font-size:13px;color:var(--texto-secundario);}
+.rodape > span {font-size:11px;color:#7c8d81;}
+#notificacoes {position:fixed;top:110px;right:25px;display:flex;flex-direction:column;gap:10px;width:350px;max-width:calc(100vw - 40px);max-height:70vh;overflow-y:auto;z-index:9999;pointer-events:none;}
+#notificacoes .notificacao {display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(135deg,#203829,#142019);color:var(--texto);border:1px solid var(--borda);border-left:4px solid var(--verde);border-radius:10px;box-shadow:var(--sombra);pointer-events:auto;animation:aparecerNotificacao .3s ease;}
+#notificacoes .notificacao.erro {background:linear-gradient(135deg,#362020,#211717);border-left-color:var(--vermelho);}
+#notificacoes .notificacao.aviso {background:linear-gradient(135deg,#38321d,#201e15);border-left-color:var(--amarelo);}
+#notificacoes .notificacao.sucesso i {color:var(--verde);}
+#notificacoes .notificacao.erro i {color:var(--vermelho);}
+#notificacoes .notificacao.aviso i {color:var(--amarelo);}
+@keyframes aparecerNotificacao {from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+/* O painel deve ficar dentro da área visível do cabeçalho. */
+.cabecalho-principal .painel-notificacoes {max-width:calc(100vw - 32px);}
+.painel-notificacoes[hidden],.contador-notificacoes[hidden] {display:none!important;}
+/* Campos mantêm a seta do select durante o foco. */
+#formCadastroProduto input:focus,#formCadastroProduto select:focus,.filtros-estoque input:focus,.filtros-estoque select:focus {background-color:#122017;border-color:var(--verde);box-shadow:0 0 0 3px rgba(34,197,94,.08);}
+#formCadastroProduto input.erro,#formCadastroProduto select.erro,#formCadastroProduto [aria-invalid="true"] {border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(239,68,68,.08);}
+
+/* Responsividade comum às três páginas */
+@media(max-width:1350px) {
+    .cabecalho-principal,.cabecalho-principal:has(> .menu-notificacoes) {grid-template-columns:minmax(0,1fr) auto;gap:12px;}
+    .cabecalho-principal .marca {grid-column:1;grid-row:1;}
+    .cabecalho-principal .usuario-menu {grid-column:2;grid-row:1;}
+    .cabecalho-principal:has(> .menu-notificacoes) {grid-template-columns:minmax(0,1fr) auto auto;}
+    .cabecalho-principal > .menu-notificacoes {grid-column:2;}
+    .cabecalho-principal:has(> .menu-notificacoes) .usuario-menu {grid-column:3;}
+    .cabecalho-principal .navegacao-principal {grid-column:1/-1;grid-row:2;width:100%;justify-content:center;}
+}
+@media(max-width:1200px) {
+    .indicadores-gerais {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .apresentacao {flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:768px) {
+    .cabecalho-principal {position:relative;padding:12px 5%;min-height:0;}
+    .cabecalho-principal .marca {padding-right:0;}
+    .cabecalho-principal .marca::after {display:none;}
+    .cabecalho-principal .logo-stockwatch {width:145px;height:55px;}
+    .cabecalho-principal .usuario-identificacao {display:none;}
+    .cabecalho-principal .usuario-menu {gap:8px;}
+    .cabecalho-principal .botao-sair {min-height:40px;padding:10px 12px;}
+    .cabecalho-principal .botao-sair span {display:none;}
+    .cabecalho-principal .navegacao-principal {justify-content:flex-start;overflow-x:auto;max-width:100%;}
+    .cabecalho-principal .navegacao-link {padding:10px 12px;font-size:12px;}
+    .cabecalho-principal .menu-notificacoes {position:static;}
+    .cabecalho-principal .painel-notificacoes {position:absolute;top:calc(100% + 6px);right:12px;left:auto;width:400px;max-width:calc(100vw - 24px);}
+    .cabecalho-principal .painel-notificacoes::before {display:none;}
+    .conteudo-principal {width:94%;padding-top:20px;gap:18px;}
+    .apresentacao,.secao-cadastro,.secao-armazem,.secao-detalhes,.secao-produtos {padding:20px;}
+    .secao-cabecalho {flex-wrap:wrap;}
+    .indicador {padding:16px;gap:12px;}
+    .indicador-icone {width:42px;height:42px;font-size:18px;}
+    .indicador-informacao strong {font-size:24px;}
+    #notificacoes {top:20px;right:20px;}
+}
+@media(max-width:480px) {
+    .indicadores-gerais {grid-template-columns:1fr;}
+    .apresentacao-acoes {width:100%;flex-direction:column;}
+    .apresentacao-acoes .botao {width:100%;}
+    .identificador-pagina {font-size:10px;letter-spacing:.7px;}
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+
+
+/* Cadastro: preserva a seta nativa personalizada ao focar. */
+#formCadastroProduto select:focus {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;
+}
+#formCadastroProduto .grupo-formulario {min-width:0;}
+@media(max-width:768px){#formCadastroProduto .acoes-formulario {padding:15px;}}
