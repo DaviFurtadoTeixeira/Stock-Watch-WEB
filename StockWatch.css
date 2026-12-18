@@ -102,7 +102,7 @@ a:focus-visible {
 }
 
 .logo-stockwatch {
-    width: 130px;
+    width: 180px;
     max-width: 100%;
     max-height: 110px;
     object-fit: contain;
@@ -1224,4 +1224,204 @@ a:focus-visible {
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* ========================================
+   NOVOS ÍCONES DOS SETORES
+======================================== */
+
+/* Oculta as imagens antigas */
+
+.cartao-setor .imagem-setor {
+    display: none;
+}
+
+/* Estilização dos novos ícones */
+
+.cartao-setor::after {
+    content: var(--icone-setor, "\f466");
+
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    order: -1;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 8px;
+
+    background: rgba(34, 197, 94, 0.08);
+    color: #4ade80;
+
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    border-radius: 16px;
+
+    transition: all 0.25s ease;
+}
+
+/* Efeito ao passar o mouse */
+
+.cartao-setor:hover::after {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.4);
+
+    color: #86efac;
+
+    transform: scale(1.08);
+
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.12);
+}
+
+/* Ícone do setor selecionado */
+
+.cartao-setor.selecionado::after,
+.cartao-setor[aria-pressed="true"]::after {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+}
+
+
+/* ========================================
+   ÍCONES DE CADA SETOR
+======================================== */
+
+/* S001 - Grãos e farinhas */
+.cartao-setor[data-setor="S001"] {
+    --icone-setor: "\e2cd";
+}
+
+/* S002 - Massas e macarrão */
+.cartao-setor[data-setor="S002"] {
+    --icone-setor: "\e4c6";
+}
+
+/* S003 - Óleos e enlatados */
+.cartao-setor[data-setor="S003"] {
+    --icone-setor: "\e4c4";
+}
+
+/* S004 - Temperos e especiarias */
+.cartao-setor[data-setor="S004"] {
+    --icone-setor: "\f816";
+}
+
+/* S005 - Doces e guloseimas */
+.cartao-setor[data-setor="S005"] {
+    --icone-setor: "\f786";
+}
+
+/* S006 - Chocolates e cereais */
+.cartao-setor[data-setor="S006"] {
+    --icone-setor: "\e2eb";
+}
+
+/* S007 - Bebidas */
+.cartao-setor[data-setor="S007"] {
+    --icone-setor: "\e4c5";
+}
+
+/* S008 - Biscoitos e bolachas */
+.cartao-setor[data-setor="S008"] {
+    --icone-setor: "\f564";
+}
+
+/* S009 - Café e açúcar */
+.cartao-setor[data-setor="S009"] {
+    --icone-setor: "\f7b6";
+}
+
+/* S010 - Utensílios */
+.cartao-setor[data-setor="S010"] {
+    --icone-setor: "\f2e7";
+}
+
+/* S011 - Higiene */
+.cartao-setor[data-setor="S011"] {
+    --icone-setor: "\e06b";
+}
+
+/* S012 - Limpeza */
+.cartao-setor[data-setor="S012"] {
+    --icone-setor: "\f5bd";
+}
+
+/* ========================================
+   ÍCONE NA ÁREA DE DETALHES
+======================================== */
+
+.detalhe-imagem img {
+    display: none;
+}
+
+.detalhe-imagem {
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+
+    color: #4ade80;
+    border-radius: 16px;
+}
+
+.detalhe-imagem::after {
+    content: var(--icone-detalhe, "\e2cd");
+
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 42px;
+}
+
+/* Atualiza o ícone conforme o setor selecionado */
+
+body:has([data-setor="S001"].selecionado) {
+    --icone-detalhe: "\e2cd";
+}
+
+body:has([data-setor="S002"].selecionado) {
+    --icone-detalhe: "\e4c6";
+}
+
+body:has([data-setor="S003"].selecionado) {
+    --icone-detalhe: "\e4c4";
+}
+
+body:has([data-setor="S004"].selecionado) {
+    --icone-detalhe: "\f816";
+}
+
+body:has([data-setor="S005"].selecionado) {
+    --icone-detalhe: "\f786";
+}
+
+body:has([data-setor="S006"].selecionado) {
+    --icone-detalhe: "\e2eb";
+}
+
+body:has([data-setor="S007"].selecionado) {
+    --icone-detalhe: "\e4c5";
+}
+
+body:has([data-setor="S008"].selecionado) {
+    --icone-detalhe: "\f564";
+}
+
+body:has([data-setor="S009"].selecionado) {
+    --icone-detalhe: "\f7b6";
+}
+
+body:has([data-setor="S010"].selecionado) {
+    --icone-detalhe: "\f2e7";
+}
+
+body:has([data-setor="S011"].selecionado) {
+    --icone-detalhe: "\e06b";
+}
+
+body:has([data-setor="S012"].selecionado) {
+    --icone-detalhe: "\f5bd";
 }
