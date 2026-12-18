@@ -30,6 +30,7 @@
         <img src="./Imagens_projeto/logo-stockwatch.png"
         alt="Logo oficial StockWatch"
         class="logo-stockwatch">
+                <span class="frase-marca">Controle inteligente, estoque sempre sob controle.</span>
 
     </a>
 
@@ -46,13 +47,63 @@
             Cadastro de produtos
         </a>
 
+        <a href="Controle_estoque.html" class="navegacao-link">
+            <i class="fa-solid fa-table-list"></i>
+            Controle
+        </a>
+
     </nav>
 
     <div class="usuario-menu">
 
+        <div class="menu-notificacoes">
+            <button type="button" class="botao-notificacoes"
+                id="btnAbrirNotificacoes"
+                aria-label="Abrir central de notificações"
+                aria-expanded="false"
+                aria-controls="painelNotificacoes">
+                <i class="fa-solid fa-bell" aria-hidden="true"></i>
+                <span class="contador-notificacoes"
+                    id="contadorNotificacoes"
+                    aria-label="0 notificações não lidas">0</span>
+            </button>
+
+            <section class="painel-notificacoes"
+                id="painelNotificacoes"
+                aria-labelledby="tituloPainelNotificacoes"
+                hidden>
+                <div class="cabecalho-notificacoes">
+                    <div>
+                        <h2 id="tituloPainelNotificacoes">Notificações</h2>
+                        <p id="resumoNotificacoes">Você não possui notificações novas.</p>
+                    </div>
+                    <button type="button" class="botao-fechar-notificacoes"
+                        id="btnFecharNotificacoes"
+                        aria-label="Fechar notificações">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="lista-notificacoes" id="listaNotificacoes">
+                    <!-- O JavaScript deverá inserir avisos gerados pelos dados reais do estoque. -->
+                    <div class="estado-vazio" id="estadoVazioNotificacoes">
+                        <i class="fa-regular fa-bell-slash"></i>
+                        <strong>Nenhuma notificação</strong>
+                        <span>Os avisos do estoque aparecerão aqui.</span>
+                    </div>
+                </div>
+
+                <div class="acoes-notificacoes">
+                    <button type="button" class="botao-marcar-notificacoes-lidas"
+                        id="btnMarcarTodasLidas">
+                        Marcar todas como lidas
+                    </button>
+                </div>
+            </section>
+        </div>
+
         <div class="usuario-identificacao">
             <i class="fa-solid fa-circle-user"></i>
-
             <div>
                 <strong id="nomeUsuario">Administrador</strong>
                 <span>Gestor do estoque</span>
@@ -222,6 +273,12 @@
 
                     <strong>S001</strong>
                     <span>Grãos e farinhas</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S001">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S001">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -237,6 +294,12 @@
 
                     <strong>S002</strong>
                     <span>Massas e macarrão</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S002">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S002">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -252,6 +315,12 @@
 
                     <strong>S003</strong>
                     <span>Óleos e enlatados</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S003">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S003">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -267,6 +336,12 @@
 
                     <strong>S004</strong>
                     <span>Temperos e especiarias</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S004">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S004">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -282,6 +357,12 @@
 
                     <strong>S005</strong>
                     <span>Doces e guloseimas</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S005">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S005">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -297,6 +378,12 @@
 
                     <strong>S006</strong>
                     <span>Chocolates e cereais</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S006">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S006">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -312,6 +399,12 @@
 
                     <strong>S007</strong>
                     <span>Bebidas</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S007">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S007">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -327,6 +420,12 @@
 
                     <strong>S008</strong>
                     <span>Biscoitos e bolachas</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S008">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S008">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -342,6 +441,12 @@
 
                     <strong>S009</strong>
                     <span>Café e açúcar</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S009">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S009">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -357,6 +462,12 @@
 
                     <strong>S010</strong>
                     <span>Utensílios</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S010">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S010">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -372,6 +483,12 @@
 
                     <strong>S011</strong>
                     <span>Higiene</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S011">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S011">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -387,6 +504,12 @@
 
                     <strong>S012</strong>
                     <span>Limpeza</span>
+                    <span class="resumo-setor-produtos" data-quantidade-produtos="S012">
+                        <span class="valor-produtos-setor">0 produtos</span>
+                    </span>
+                    <span class="resumo-setor-ocupacao" data-ocupacao-setor="S012">
+                        <span class="valor-ocupacao-setor">0% de ocupação</span>
+                    </span>
 
                 </button>
 
@@ -453,6 +576,16 @@
                         <strong id="ocupacaoSetor">0%</strong>
                     </article>
 
+                    <article class="estatistica">
+                        <span>Capacidade total</span>
+                        <strong id="capacidadeTotalSetor">—</strong>
+                    </article>
+
+                    <article class="estatistica">
+                        <span>Capacidade disponível</span>
+                        <strong id="capacidadeDisponivelSetor">—</strong>
+                    </article>
+
                 </div>
 
 
@@ -464,7 +597,13 @@
                         <strong id="textoOcupacao">0%</strong>
                     </div>
 
-                    <div class="barra-progresso">
+                    <div class="barra-progresso"
+                        role="progressbar"
+                        id="progressoOcupacaoSetor"
+                        aria-label="Ocupação do setor selecionado"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0">
                         <div class="barra-progresso-valor"
                             id="barraOcupacao"></div>
                     </div>
@@ -487,6 +626,7 @@
                     <p>
                         Produtos pertencentes ao setor
                         <strong id="tituloSetorProdutos">S001</strong>.
+                        Selecione um produto para consultar seus detalhes.
                     </p>
                 </div>
 
@@ -506,13 +646,14 @@
                             <th>Tipo</th>
                             <th>Quantidade</th>
                             <th>Validade</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
 
                     <tbody id="tabelaProdutosSetor">
 
                         <tr>
-                            <td colspan="6" class="estado-vazio">
+                            <td colspan="7" class="estado-vazio">
 
                                 <i class="fa-solid fa-box-open"></i>
 
@@ -530,6 +671,48 @@
                 </table>
 
             </div>
+
+        </section>
+
+        <!-- DETALHES DO PRODUTO SELECIONADO -->
+        <section class="secao-detalhes"
+            id="painelDetalhesProdutoMapa"
+            aria-labelledby="tituloDetalhesProdutoMapa"
+            hidden>
+
+            <div class="secao-cabecalho">
+                <div>
+                    <h2 id="tituloDetalhesProdutoMapa">Detalhes do produto</h2>
+                    <p>Informações do produto selecionado no setor.</p>
+                </div>
+
+                <button type="button" class="botao botao-secundario"
+                    id="btnFecharDetalhesProdutoMapa">
+                    <i class="fa-solid fa-xmark"></i>
+                    Fechar
+                </button>
+            </div>
+
+            <dl class="detalhes-produto-lista">
+                <div class="estatistica"><dt>Identificação</dt><dd id="detalheIdentificacaoProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Nome do produto</dt><dd id="detalheNomeProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Fornecedor</dt><dd id="detalheFornecedorProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Tipo</dt><dd id="detalheTipoProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Setor</dt><dd id="detalheSetorProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Quantidade</dt><dd id="detalheQuantidadeProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Validade</dt><dd id="detalheValidadeProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Situação da validade</dt><dd id="detalheSituacaoValidadeProdutoMapa">—</dd></div>
+                <div class="estatistica"><dt>Status do estoque</dt><dd id="detalheStatusProdutoMapa">—</dd></div>
+            </dl>
+
+            <p class="orientacao-conteudo">
+                Para editar ou excluir este produto, acesse a tela de Controle.
+            </p>
+
+            <a href="Controle_estoque.html" class="botao botao-secundario">
+                <i class="fa-solid fa-table-list"></i>
+                Ir para Controle de Estoque
+            </a>
 
         </section>
 
